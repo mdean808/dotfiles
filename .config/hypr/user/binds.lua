@@ -146,7 +146,7 @@ hl.bind("ALT + SHIFT + L", hl.dsp.window.resize({ x = 100, y = 0, relative = tru
 hl.bind("ALT + SHIFT + K", hl.dsp.window.resize({ x = 0, y = -100, relative = true }), resize)
 hl.bind("ALT + SHIFT + J", hl.dsp.window.resize({ x = 0, y = 100, relative = true }), resize)
 
-hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot" })
+hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("dms screenshot --reset --no-confirm --hud off --no-file --no-notify"), { description = "Screenshot" })
 
 local function toggle_scratchpad_window()
 	local active = hl.get_active_window()
