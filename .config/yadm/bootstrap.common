@@ -186,6 +186,15 @@ step_docker_service() {
   fi
 }
 
+step_tailscale_service() {
+  if systemctl is-enabled --quiet tailscaled && systemctl is-active --quiet tailscaled; then
+    tailscale ip >/dev/null 2>&1 || todo 'Run sudo tailscale up to join your tailnet'
+    already 'tailscaled is running'
+  fi
+  sudo systemctl enable --now tailscaled
+  tailscale ip >/dev/null 2>&1 || todo 'Run sudo tailscale up to join your tailnet'
+}
+
 step_login_shell() {
   _zsh=$(command -v zsh)
   _me=$(id -un)
@@ -242,6 +251,7 @@ common_steps() {
   desktop_only keyd 'install the keyd config and enable keyd'
   run hid_apple 'make keyboards with an Apple USB ID send F1-F12 first'
   run docker_service 'start docker and add you to the docker group' docker packages
+  run tailscale_service 'enable and start tailscaled' tailscale packages
   run login_shell 'make zsh your login shell' packages
   desktop_only font_cache 'rebuild the font cache'
   manual_steps

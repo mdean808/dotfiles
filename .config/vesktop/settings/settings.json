@@ -34,7 +34,7 @@
             "enabled": false
         },
         "MessageEventsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessagePopoverAPI": {
             "enabled": false
@@ -573,6 +573,9 @@
         },
         "WebContextMenus": {
             "enabled": true
+        },
+        "EditUsers": {
+            "enabled": false
         }
     },
     "uiElements": {
@@ -589,6 +592,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1795301775776
-    }
+        "settingsSyncVersion": 1796055901794
+    },
+    "disableBackgroundOptimization": true
 }

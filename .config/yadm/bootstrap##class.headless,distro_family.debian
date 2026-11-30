@@ -52,5 +52,6 @@ run neovim 'install Neovim into /opt'
 run gh 'install the GitHub CLI'
 run glab 'install the GitLab CLI'
 run docker 'install Docker from the Docker apt repo'
+run tailscale 'install Tailscale from the Tailscale apt repo' packages
 run fd 'link fdfind as fd'
 common_steps

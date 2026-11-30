@@ -22,7 +22,7 @@ step_packages() {
     hyprshot hyprpicker gpu-screen-recorder pipewire-pulse wireplumber playerctl \
     matugen adw-gtk-theme papirus-icon-theme ttc-iosevka \
     yazi btop loupe zathura poppler mpv \
-    yadm pacman-contrib cpupower
+    yadm pacman-contrib cpupower obs-studio tailscale
   if [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
     stop 'the kernel was upgraded. Reboot, then run yadm bootstrap again'
   fi

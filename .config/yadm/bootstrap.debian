@@ -17,7 +17,7 @@ step_packages() {
     zsh git curl wget ca-certificates openssh-client build-essential python3 \
     tmux lazygit zoxide ripgrep fd-find htop fontconfig unzip jq keyd ghostty \
     fonts-noto-core fonts-noto-color-emoji fonts-noto-cjk libopengl0 \
-    gnome-shell-extensions flatpak snapd
+    gnome-shell-extensions flatpak snapd obs-studio
 }
 
 step_slack() {
@@ -102,6 +102,18 @@ step_docker() {
   sudo apt-get update
   sudo apt-get install -y \
     docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+}
+
+step_tailscale() {
+  if have tailscale; then already 'tailscale is installed'; fi
+  distro=$(. /etc/os-release && if [ -n "$UBUNTU_CODENAME" ]; then echo ubuntu; else echo debian; fi)
+  codename=$(. /etc/os-release && echo "${UBUNTU_CODENAME:-${DEBIAN_CODENAME:-$VERSION_CODENAME}}")
+  repo="https://pkgs.tailscale.com/stable/$distro/$codename"
+  sudo curl -fsSL "$repo.noarmor.gpg" -o /usr/share/keyrings/tailscale-archive-keyring.gpg
+  sudo curl -fsSL "$repo.tailscale-keyring.list" -o /etc/apt/sources.list.d/tailscale.list
+  sudo chmod a+r /usr/share/keyrings/tailscale-archive-keyring.gpg /etc/apt/sources.list.d/tailscale.list
+  sudo apt-get update
+  sudo apt-get install -y tailscale tailscale-archive-keyring
 }
 
 step_nerd_font() {

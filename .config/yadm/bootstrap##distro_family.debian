@@ -9,6 +9,7 @@ run neovim 'install Neovim into /opt'
 run gh 'install the GitHub CLI'
 run glab 'install the GitLab CLI'
 run docker 'install Docker from the Docker apt repo'
+run tailscale 'install Tailscale from the Tailscale apt repo' packages
 run nerd_font 'install FiraCode Nerd Font'
 run fd 'link fdfind as fd'
 run vicinae_extension 'install and enable the vicinae GNOME extension'
