@@ -22,7 +22,7 @@ step_packages() {
     hyprshot hyprpicker gpu-screen-recorder pipewire-pulse wireplumber playerctl \
     matugen adw-gtk-theme papirus-icon-theme ttc-iosevka \
     yazi btop loupe zathura poppler mpv \
-    yadm pacman-contrib cpupower obs-studio tailscale
+    yadm pacman-contrib cpupower obs-studio tailscale ntfs-3g exfatprogs
   if [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
     stop 'the kernel was upgraded. Reboot, then run yadm bootstrap again'
   fi
@@ -80,25 +80,25 @@ step_git_filters() {
   fi
 }
 
-aur_packages='zen-browser-bin slack-desktop spicetify-cli dux-greeter-bin dux-search-bin hyprfm-git papirus-folders'
+aur_packages='zen-browser-bin slack-desktop spicetify-cli dux-greeter-bin dux-search-bin hyprfm-git papirus-folders t3code-bin'
 
-step_yay() {
-  if have yay; then already "$(yay --version | cut -d' ' -f1-2) is installed"; fi
+step_paru() {
+  if have paru; then already "$(paru --version | cut -d' ' -f1-2) is installed"; fi
   tmp=$(mktemp -d)
-  git clone --depth 1 https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin"
-  (cd "$tmp/yay-bin" && makepkg -si --noconfirm)
+  git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
+  (cd "$tmp/paru-bin" && makepkg -si --noconfirm)
   rm -rf "$tmp"
 }
 
 step_aur() {
   if pacman -Q $aur_packages >/dev/null 2>&1; then already 'all AUR packages are installed'; fi
-  yay -S --needed --noconfirm $aur_packages
+  paru -S --needed --noconfirm --skipreview $aur_packages
 }
 
 step_apple_fonts() {
   if pacman -Q apple-fonts >/dev/null 2>&1; then already 'apple-fonts is installed'; fi
   # AUR checksums lag Apple's unversioned downloads: https://aur.archlinux.org/packages/apple-fonts
-  yay -S --needed --noconfirm --mflags --skipinteg apple-fonts
+  paru -S --needed --noconfirm --skipreview --mflags --skipinteg apple-fonts
 }
 
 step_go() {
@@ -137,12 +137,12 @@ step_zen_theme() {
 
 step_vesktop() {
   if pacman -Q vesktop-bin >/dev/null 2>&1; then already 'vesktop-bin is installed'; fi
-  yay -S --needed --noconfirm vesktop-bin
+  paru -S --needed --noconfirm --skipreview vesktop-bin
 }
 
 step_heroic() {
   if pacman -Q heroic-games-launcher-bin >/dev/null 2>&1; then already 'heroic-games-launcher-bin is installed'; fi
-  yay -S --needed --noconfirm heroic-games-launcher-bin
+  paru -S --needed --noconfirm --skipreview heroic-games-launcher-bin
   todo 'Set the SteamGridDB API key in Heroic, since yadm strips it'
 }
 
@@ -287,6 +287,28 @@ step_uosc() {
   bash -c "$_installer"
 }
 
+step_mpv_cut() {
+  _dir="$HOME/.config/mpv/scripts/mpv-cut"
+  if [ -d "$_dir" ]; then already 'mpv-cut is installed'; fi
+  git clone --quiet -b release --single-branch https://github.com/familyfriendlymikey/mpv-cut.git "$_dir"
+}
+
+step_sshd() {
+  _ufw= _firewalld=
+  if systemctl is-active --quiet ufw && ! sudo ufw status | grep -qE '^(22|22/tcp|SSH|OpenSSH) +(ALLOW|LIMIT)'; then _ufw=1; fi
+  if systemctl is-active --quiet firewalld && ! sudo firewall-cmd --quiet --query-service=ssh; then _firewalld=1; fi
+  if systemctl is-enabled --quiet sshd && systemctl is-active --quiet sshd \
+    && [ -z "$_ufw$_firewalld" ]; then
+    already 'sshd is running and accepts connections'
+  fi
+  sudo systemctl enable --now sshd
+  [ -z "$_ufw" ] || sudo ufw allow 22/tcp
+  if [ -n "$_firewalld" ]; then
+    sudo firewall-cmd --permanent --add-service=ssh
+    sudo firewall-cmd --add-service=ssh
+  fi
+}
+
 manual_steps() {
   if is_class personal || is_class work; then return 0; fi
   todo 'Set the machine class for git identity: yadm config --add local.class personal && yadm alt'
@@ -297,11 +319,11 @@ run git_filters 'set the yadm clean filter for the Spicetify config'
 run packages 'upgrade the system and install pacman packages'
 personal_only multilib 'enable the multilib repo for Steam' packages
 personal_only steam 'install Steam and MangoHud' multilib
-run yay 'install yay from the AUR' packages
-run aur 'install Zen, Slack, Spicetify, the DMS greeter and search, HyprFM and papirus-folders from the AUR' yay
-run apple_fonts 'install the Apple fonts from the AUR, skipping its stale checksums' yay
-personal_only vesktop 'install Vesktop from the AUR' yay
-personal_only heroic 'install Heroic Games Launcher from the AUR' yay
+run paru 'install paru from the AUR' packages
+run aur 'install Zen, Slack, Spicetify, the DMS greeter and search, HyprFM, papirus-folders and T3 Code from the AUR' paru
+run apple_fonts 'install the Apple fonts from the AUR, skipping its stale checksums' paru
+personal_only vesktop 'install Vesktop from the AUR' paru
+personal_only heroic 'install Heroic Games Launcher from the AUR' paru
 run dms_hypr 'deploy the DMS Hyprland files that hyprland.lua loads' packages
 run dms_plugins 'clone the DMS plugins that come from git' packages
 run greeter 'point greetd at the DMS greeter and enable it' aur
@@ -311,6 +333,8 @@ run papirus_sudoers 'let the matugen hook set the Papirus folder color without a
 run user_services 'enable the DMS, dsearch, polkit agent and ssh-agent user units' packages aur
 run gtk 'set the GTK theme, icons, dark scheme and fonts' packages apple_fonts
 run uosc 'install the uosc interface for mpv' packages
+run mpv_cut 'install the mpv-cut script for mpv' packages
+run sshd 'enable sshd and let SSH through the firewall' packages
 run zen_theme 'point Zen at the DMS colors' aur
 run greeter_sync 'sync the DMS theme and settings to the greeter' greeter
 common_steps

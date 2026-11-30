@@ -12,6 +12,7 @@
 !output-styles/**
 !rules/**
 !bin/**
+!docs/**
 
 settings.local.json
 .credentials.json
