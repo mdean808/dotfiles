@@ -22,7 +22,7 @@ step_packages() {
     hyprshot hyprpicker gpu-screen-recorder pipewire-pulse wireplumber playerctl \
     matugen adw-gtk-theme papirus-icon-theme ttc-iosevka \
     yazi btop loupe zathura poppler mpv \
-    yadm pacman-contrib cpupower obs-studio tailscale ntfs-3g exfatprogs
+    yadm pacman-contrib cpupower obs-studio tailscale ntfs-3g exfatprogs 7zip
   if [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
     stop 'the kernel was upgraded. Reboot, then run yadm bootstrap again'
   fi
@@ -82,23 +82,72 @@ step_git_filters() {
 
 aur_packages='zen-browser-bin slack-desktop spicetify-cli dux-greeter-bin dux-search-bin hyprfm-git papirus-folders t3code-bin'
 
+aur_fetch() {
+  for _url in "https://aur.archlinux.org/cgit/aur.git/snapshot/$1.tar.gz" \
+    "https://github.com/archlinux/aur/archive/refs/heads/$1.tar.gz"; do
+    rm -rf "$2"
+    mkdir -p "$2"
+    if curl -fsSL --retry 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
+      -o "$2.tar.gz" "$_url" \
+      && tar -xzf "$2.tar.gz" -C "$2" --strip-components=1 \
+      && [ -f "$2/PKGBUILD" ]; then
+      return 0
+    fi
+    echo "could not download $1 from $_url"
+  done
+  return 1
+}
+
+aur_build() {
+  _tmp=$(mktemp -d /var/tmp/aur.XXXXXX) || return 1
+  _built=1
+  if aur_fetch "$1" "$_tmp/$1"; then
+    for _key in "$_tmp/$1"/keys/pgp/*.asc; do
+      [ ! -e "$_key" ] || gpg --batch --import "$_key"
+    done
+    if (cd "$_tmp/$1" && makepkg -si --needed --noconfirm); then _built=0; fi
+  fi
+  rm -rf "$_tmp"
+  return "$_built"
+}
+
 step_paru() {
   if have paru; then already "$(paru --version | cut -d' ' -f1-2) is installed"; fi
-  tmp=$(mktemp -d)
-  git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
-  (cd "$tmp/paru-bin" && makepkg -si --noconfirm)
-  rm -rf "$tmp"
+  aur_build paru-bin
 }
 
 step_aur() {
   if pacman -Q $aur_packages >/dev/null 2>&1; then already 'all AUR packages are installed'; fi
-  paru -S --needed --noconfirm --skipreview $aur_packages
+  _failed=
+  for _pkg in $aur_packages; do
+    pacman -Q "$_pkg" >/dev/null 2>&1 || aur_build "$_pkg" || _failed="$_failed $_pkg"
+  done
+  [ -z "$_failed" ] || fail "could not install$_failed, see the output above"
 }
 
+unpack() { 7z "$@" -y >/dev/null || [ $? -eq 1 ]; }
+
 step_apple_fonts() {
-  if pacman -Q apple-fonts >/dev/null 2>&1; then already 'apple-fonts is installed'; fi
-  # AUR checksums lag Apple's unversioned downloads: https://aur.archlinux.org/packages/apple-fonts
-  paru -S --needed --noconfirm --skipreview --mflags --skipinteg apple-fonts
+  _dest=/usr/local/share/fonts/apple-fonts
+  if pacman -Q apple-fonts >/dev/null 2>&1 || [ -f "$_dest/SF-Pro.ttf" ]; then
+    already 'the Apple fonts are installed'
+  fi
+  _tmp=$(mktemp -d /var/tmp/apple-fonts.XXXXXX)
+  trap 'rm -rf "$_tmp"' EXIT
+  for _font in SF-Pro SF-Compact SF-Mono NY; do
+    _dir="$_tmp/$_font"
+    curl -fsSL --retry 2 --retry-all-errors --connect-timeout 15 -o "$_dir.dmg" \
+      "https://devimages-cdn.apple.com/design/resources/download/$_font.dmg"
+    unpack e "$_dir.dmg" "-o$_dir" '*.pkg' -r
+    unpack x -txar "$_dir"/*.pkg "-o$_dir/pkg"
+    unpack x "$_dir"/pkg/*.pkg/Payload "-o$_dir/payload"
+    unpack e "$_dir/payload/Payload~" "-o$_tmp/fonts" '*.otf' '*.ttf' -r
+    rm -rf "$_dir" "$_dir.dmg"
+  done
+  [ -f "$_tmp/fonts/SF-Pro.ttf" ] || fail 'SF-Pro.ttf was not in the Apple downloads'
+  sudo mkdir -p "$_dest"
+  sudo install -m 644 "$_tmp"/fonts/* "$_dest/"
+  sudo fc-cache -f
 }
 
 step_go() {
@@ -137,12 +186,12 @@ step_zen_theme() {
 
 step_vesktop() {
   if pacman -Q vesktop-bin >/dev/null 2>&1; then already 'vesktop-bin is installed'; fi
-  paru -S --needed --noconfirm --skipreview vesktop-bin
+  aur_build vesktop-bin
 }
 
 step_heroic() {
   if pacman -Q heroic-games-launcher-bin >/dev/null 2>&1; then already 'heroic-games-launcher-bin is installed'; fi
-  paru -S --needed --noconfirm --skipreview heroic-games-launcher-bin
+  aur_build heroic-games-launcher-bin
   todo 'Set the SteamGridDB API key in Heroic, since yadm strips it'
 }
 
@@ -320,10 +369,10 @@ run packages 'upgrade the system and install pacman packages'
 personal_only multilib 'enable the multilib repo for Steam' packages
 personal_only steam 'install Steam and MangoHud' multilib
 run paru 'install paru from the AUR' packages
-run aur 'install Zen, Slack, Spicetify, the DMS greeter and search, HyprFM, papirus-folders and T3 Code from the AUR' paru
-run apple_fonts 'install the Apple fonts from the AUR, skipping its stale checksums' paru
-personal_only vesktop 'install Vesktop from the AUR' paru
-personal_only heroic 'install Heroic Games Launcher from the AUR' paru
+run aur 'install Zen, Slack, Spicetify, the DMS greeter and search, HyprFM, papirus-folders and T3 Code from the AUR' packages
+run apple_fonts 'install the Apple fonts from Apple' packages
+personal_only vesktop 'install Vesktop from the AUR' packages
+personal_only heroic 'install Heroic Games Launcher from the AUR' packages
 run dms_hypr 'deploy the DMS Hyprland files that hyprland.lua loads' packages
 run dms_plugins 'clone the DMS plugins that come from git' packages
 run greeter 'point greetd at the DMS greeter and enable it' aur
