@@ -24,6 +24,9 @@ profile=${2:-}
 
 ssh_opts=(-o ExitOnForwardFailure=yes -o ServerAliveInterval=30 $forwards)
 
+push_palette=$HOME/.config/matugen/hooks/push-nvim-palette.sh
+[[ -x $push_palette ]] && $push_palette $host
+
 if [[ -z $profile ]]; then
   (( fresh )) && usage
   exec ssh $ssh_opts $host
