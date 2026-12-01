@@ -18,17 +18,13 @@ x-scheme-handler/about=zen.desktop
 x-scheme-handler/unknown=zen.desktop
 x-scheme-handler/discord=vesktop.desktop
 video/mp4=mpv.desktop
+x-scheme-handler/slack=slack.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;app.zen_browser.zen.desktop;
-application/xhtml+xml=app.zen_browser.zen.desktop;zen.desktop;
-text/html=app.zen_browser.zen.desktop;zen.desktop;
+application/xhtml+xml=app.zen_browser.zen.desktop;
+text/html=app.zen_browser.zen.desktop;
 x-scheme-handler/https=zen.desktop;app.zen_browser.zen.desktop;
 x-scheme-handler/mailto=app.zen_browser.zen.desktop;
 application/octet-stream=net.meshlab.MeshLab.desktop;
 x-scheme-handler/chrome=zen.desktop;
-application/x-extension-htm=zen.desktop;
-application/x-extension-html=zen.desktop;
-application/x-extension-shtml=zen.desktop;
-application/x-extension-xhtml=zen.desktop;
-application/x-extension-xht=zen.desktop;

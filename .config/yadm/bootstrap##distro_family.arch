@@ -45,6 +45,7 @@ step_steam() {
 }
 
 step_sparse() {
+  cd "$HOME"
   set -- '/*' \
     '!/.config/autostart/' \
     '!/.config/vicinae/' \
@@ -63,17 +64,23 @@ spicetify_clean="sed '/^; DO NOT CHANGE/,\$d'"
 heroic_clean="sed -e 's/\"steamGridDbApiKey\": \"[^\"]*\"/\"steamGridDbApiKey\": \"\"/' -e \"s|\$HOME|@HOME@|g\""
 heroic_smudge="sed \"s|@HOME@|\$HOME|g\""
 heroic_config="$HOME/.config/heroic/config.json"
+dms_clean='"$HOME/.config/yadm/dms-settings-filter.sh" clean'
+dms_smudge='"$HOME/.config/yadm/dms-settings-filter.sh" smudge'
 
 step_git_filters() {
   if [ "$(yadm gitconfig filter.spicetify.clean)" = "$spicetify_clean" ] \
     && [ "$(yadm gitconfig filter.heroic.clean)" = "$heroic_clean" ] \
     && [ "$(yadm gitconfig filter.heroic.smudge)" = "$heroic_smudge" ] \
+    && [ "$(yadm gitconfig filter.dms.clean)" = "$dms_clean" ] \
+    && [ "$(yadm gitconfig filter.dms.smudge)" = "$dms_smudge" ] \
     && ! grep -qF @HOME@ "$heroic_config" 2>/dev/null; then
-    already 'the Spicetify and Heroic filters are set'
+    already 'the Spicetify, Heroic and DMS filters are set'
   fi
   yadm gitconfig filter.spicetify.clean "$spicetify_clean"
   yadm gitconfig filter.heroic.clean "$heroic_clean"
   yadm gitconfig filter.heroic.smudge "$heroic_smudge"
+  yadm gitconfig filter.dms.clean "$dms_clean"
+  yadm gitconfig filter.dms.smudge "$dms_smudge"
   if grep -qF @HOME@ "$heroic_config" 2>/dev/null; then
     rm "$heroic_config"
     yadm checkout -- "$heroic_config"

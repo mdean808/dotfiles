@@ -21,6 +21,7 @@ step_packages() {
 }
 
 step_sparse() {
+  cd "$HOME"
   yadm sparse-checkout set --no-cone '/*' \
     '!/.config/autostart/' \
     '!/.config/dms/' \

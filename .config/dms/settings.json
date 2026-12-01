@@ -33,6 +33,7 @@
           "enabled": true
         },
         "notificationButton",
+        "battery",
         "controlCenterButton"
       ],
       "spacing": 4,
@@ -227,5 +228,8 @@
   "notificationShowTimeoutBar": false,
   "avatarRing": "primary",
   "muxUseCustomCommand": false,
-  "muxCustomCommand": ""
+  "muxCustomCommand": "",
+  "greeterAutoLogin": false,
+  "touchpadTapToClick": false,
+  "desktopWidgetInstances": []
 }

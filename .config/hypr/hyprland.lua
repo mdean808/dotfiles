@@ -96,3 +96,6 @@ require("dms.binds-user")
 require("dms.windowrules")
 require("user.binds")
 require("user.gaming")
+if package.searchpath("user.local", package.path) then
+	require("user.local")
+end

@@ -1,2 +1,3 @@
 .config/spicetify/config-xpui.ini filter=spicetify
 .config/heroic/config.json filter=heroic
+.config/dms/settings.json filter=dms
