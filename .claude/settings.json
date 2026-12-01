@@ -43,6 +43,7 @@
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
+  "cleanupPeriodDays": 90,
   "theme": "auto",
   "preferredNotifChannel": "notifications_disabled",
   "agentPushNotifEnabled": true
