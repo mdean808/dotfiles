@@ -19,10 +19,11 @@ step_packages() {
     noto-fonts noto-fonts-emoji noto-fonts-cjk \
     hyprland uwsm greetd dux-shell quickshell accountsservice kmscon \
     hyprpolkitagent xdg-desktop-portal-hyprland udisks2 gvfs \
-    hyprshot hyprpicker gpu-screen-recorder pipewire-pulse wireplumber playerctl \
+    hyprshot hyprpicker gpu-screen-recorder pipewire-pulse pipewire-alsa wireplumber playerctl \
     matugen adw-gtk-theme papirus-icon-theme ttc-iosevka \
     yazi btop loupe zathura poppler mpv \
-    yadm pacman-contrib cpupower obs-studio tailscale ntfs-3g exfatprogs 7zip
+    yadm pacman-contrib cpupower obs-studio tailscale ntfs-3g exfatprogs 7zip \
+    bluez bluez-utils oo7
   if [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
     stop 'the kernel was upgraded. Reboot, then run yadm bootstrap again'
   fi
@@ -281,6 +282,48 @@ step_cpupower() {
   sudo systemctl enable --now cpupower
 }
 
+step_locale() {
+  if locale -a | grep -qx en_US.utf8; then already 'en_US.UTF-8 is generated'; fi
+  sudo sed -i 's/^#[[:space:]]*\(en_US\.UTF-8 UTF-8\)[[:space:]]*$/\1/' /etc/locale.gen
+  grep -q '^en_US\.UTF-8 UTF-8' /etc/locale.gen || fail 'no en_US.UTF-8 line in /etc/locale.gen to enable'
+  sudo locale-gen
+}
+
+step_bluetooth() {
+  if systemctl is-enabled --quiet bluetooth; then already 'bluetooth is enabled'; fi
+  sudo systemctl enable --now bluetooth
+}
+
+step_vaapi() {
+  _want=
+  if grep -qsx 0x8086 /sys/class/drm/card*/device/vendor; then _want=intel-media-driver; fi
+  if pacman -Q nvidia-utils >/dev/null 2>&1; then _want="${_want:+$_want }libva-nvidia-driver"; fi
+  [ -n "$_want" ] || already 'no Intel GPU or NVIDIA driver; Mesa covers AMD'
+  if pacman -Q $_want >/dev/null 2>&1; then already "$_want installed"; fi
+  sudo pacman -S --needed --noconfirm $_want libva-utils
+}
+
+step_keyring() {
+  _greetd=/etc/pam.d/greetd
+  _passwd=/etc/pam.d/passwd
+  [ -f "$_greetd" ] || fail "$_greetd is missing. It comes with greetd"
+  _add_greetd=
+  grep -q '^auth[[:space:]].*pam_oo7\.so' "$_greetd" \
+    || _add_greetd='auth       optional     pam_oo7.so\n'
+  grep -q '^session[[:space:]].*pam_oo7\.so[[:space:]]*auto_start' "$_greetd" \
+    || _add_greetd="${_add_greetd}session    optional     pam_oo7.so auto_start\n"
+  _add_passwd=
+  grep -q '^password[[:space:]].*pam_oo7\.so' "$_passwd" \
+    || _add_passwd='password\toptional\tpam_oo7.so\n'
+  if [ -z "$_add_greetd$_add_passwd" ] && systemctl --user is-enabled --quiet oo7-daemon.service; then
+    already 'oo7 unlocks the keyring at login'
+  fi
+  [ -z "$_add_greetd" ] || printf "$_add_greetd" | sudo tee -a "$_greetd" >/dev/null
+  [ -z "$_add_passwd" ] || printf "$_add_passwd" | sudo tee -a "$_passwd" >/dev/null
+  systemctl --user enable oo7-daemon.service
+  todo 'Log out and back in so oo7 creates and unlocks your keyring'
+}
+
 step_papirus_sudoers() {
   _rule=/etc/sudoers.d/papirus-folders
   _tmp=$(mktemp)
@@ -385,6 +428,10 @@ run dms_plugins 'clone the DMS plugins that come from git' packages
 run greeter 'point greetd at the DMS greeter and enable it' aur
 run kmscon 'run kmscon on the text consoles with Iosevka, keeping getty on tty1' packages
 run cpupower 'set the performance CPU governor' packages
+run locale 'generate the en_US.UTF-8 locale'
+run bluetooth 'enable bluetooth' packages
+run vaapi 'install the VA-API video driver for the GPU' packages
+run keyring 'unlock the oo7 keyring with your login password' packages
 run papirus_sudoers 'let the matugen hook set the Papirus folder color without a password' aur
 run user_services 'enable the DMS, dsearch, polkit agent and ssh-agent user units' packages aur
 run gtk 'set the GTK theme, icons, dark scheme and fonts' packages apple_fonts
