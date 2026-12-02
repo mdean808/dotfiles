@@ -93,6 +93,10 @@ your final reply.
 Don't run tests mid-change unless I ask. When tests run, use the repo's test
 skill if it has one, and run suites in parallel and in the background.
 
+Every test must guard a regression that matters. Skip anything the framework,
+types or a glance at the UI already catch. Use the fewest tests that cover the
+real failure modes. When code is replaced, don't port its tests by default -- reassess.
+
 ## Commits
 
 Before committing, format and lint the changed files. Commit only; push only
