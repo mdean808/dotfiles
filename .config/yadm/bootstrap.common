@@ -14,10 +14,26 @@ fi
 nvim_https=https://github.com/mdean808/nvim-config
 nvim_ssh=git@github.com:mdean808/nvim-config.git
 
+fetch() {
+  for _mode in --ipv4 --ipv6 '--ipv4 --http1.1' '--ipv4 --http1.1' '--ipv4 --http1.1'; do
+    _rc=0
+    curl -fsSL $_mode -C - --connect-timeout 15 --speed-limit 1024 --speed-time 30 \
+      -o "$2.part" "$1" || _rc=$?
+    if [ "$_rc" -eq 0 ] && [ -s "$2.part" ]; then
+      mv -f "$2.part" "$2"
+      return 0
+    fi
+    echo "curl $_mode failed with $_rc for $1"
+    case "$_rc" in 22 | 33 | 36) rm -f "$2.part" ;; esac
+    sleep 3
+  done
+  return 1
+}
+
 step_omz() {
   if [ -d "$HOME/.oh-my-zsh" ]; then already '~/.oh-my-zsh exists'; fi
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" \
-    "" --unattended --keep-zshrc
+  fetch https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh "$_state/omz.sh"
+  sh "$_state/omz.sh" --unattended --keep-zshrc
 }
 
 step_zsh_defer() {
