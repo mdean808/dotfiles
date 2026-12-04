@@ -255,8 +255,7 @@ Reply with the brief from the top of this skill and end your turn.
 
 ### 8. Grill, if the user says yes
 
-When the user answers yes, invoke `mattpocock-skills:grilling` (`grill-me` is
-user-invoked only and calls it) with the ticket key and the ticket file's path.
+When the user answers yes, invoke `grilling` with the ticket key and the ticket file's path.
 
 When the user confirms a shared understanding, write the session's output as
 the global `scratch-workflow.md` rule lays out. Never write a spec.
