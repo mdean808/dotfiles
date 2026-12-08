@@ -52,16 +52,13 @@ diff shows exactly what changed; do not repeat it.
    fenced `markdown` block (four backticks if it holds a three-backtick
    fence), and above it, when it applies:
    `Uncommitted changes, left out: <files>.`
-8. **Confirm.** Ask with AskUserQuestion: "Create the MR" (or "Update the
-   MR !<iid>" when step 2 found one), "Create as draft", or "Edit first".
-   On edits, apply them to `mr.md` and ask again.
-9. **Push.** When `git status -sb` shows the branch behind or diverged
+8. **Push.** When `git status -sb` shows the branch behind or diverged
    from its upstream, stop and report it. Otherwise
    `git push -u origin HEAD`. When the push is rejected, report it and
    stop.
-10. **Open.** Pass the description with `--description-file`, stripped of
+9. **Open.** Pass the description with `--description-file`, stripped of
     its frontmatter.
-    New MR, plus `--draft` when chosen:
+    New MR, plus `--draft` when the user asked for a draft:
 
     ```sh
     glab mr create --source-branch <branch> --target-branch main \
@@ -76,7 +73,7 @@ diff shows exactly what changed; do not repeat it.
     ```
 
     Report the MR URL.
-11. **Feedback.** When the repo has an `mr-feedback` skill, invoke it with
+10. **Feedback.** When the repo has an `mr-feedback` skill, invoke it with
     the MR's iid. Otherwise stop.
 
 ## Template
