@@ -69,11 +69,10 @@ The git diff shows exactly what changed; do not repeat it.
 
 ## Merge request checklist
 
-[x] Code meets completion criteria for this change
-
-[x] Cypress tests have been run and passed locally (or in CI)
-
-[x] If this MR adds a migration or touches a flagged data path: ./devtools.sh lint-migrations passes, and the migration checklist is complete
+- [x] Code meets completion criteria for this change
+- [x] Cypress tests have been run and passed locally (or in CI)
+- [x] If this MR adds a migration or touches a flagged data path: `./devtools.sh lint-migrations`
+      passes, and the [migration checklist](docs/migrations/checklist.md) is complete
 ```
 
 **Title.** The key and what the MR does, sentence case. A bug names the
