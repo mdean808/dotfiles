@@ -65,6 +65,13 @@ Do what I asked and nothing more. If a bigger change looks better, say so and
 wait. Don't change copy, colors or layout I didn't mention. When I say I'll
 hand work to another agent, write the handoff and stop.
 
+## Finish what you start
+
+A task you start, or a skill you run, is yours until it's done. A new
+request or a background result arriving mid-task doesn't cancel it. Do
+both, unless I say stop. Don't end a turn with work left that you could
+do now.
+
 ## Writing
 
 Before writing anything that isn't a chat reply, name what it is: UI string,

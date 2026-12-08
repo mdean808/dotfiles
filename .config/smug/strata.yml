@@ -8,8 +8,6 @@ windows:
     commands:
       - nvim .
     panes:
-      - commands:
-          - claude
       - root: dat-agg-sys/frontend
         commands:
           - yarn dev
