@@ -1,21 +1,24 @@
 ---
-name: mr-desc
-description: Write an MR description. Use when the user asks for an MR, merge request or PR description.
+name: mr
+description: Open a GitLab MR for the current branch: write its description, push, create the MR, then triage its review feedback. Use when the user asks for an MR, merge request or PR, or for an MR description.
 ---
 
-# mr-desc
+# mr
 
-Write an MR description. The reader is a teammate who wants to know what changed.
-The git diff shows exactly what changed; do not repeat it.
+Write the MR description, open the MR, then hand it to `mr-feedback`. The
+description's reader is a teammate who wants to know what changed. The git
+diff shows exactly what changed; do not repeat it.
 
 ## Rules
 
-- Write no files. No commits, pushes, MRs or tracker writes. The
-  description goes in the reply only.
+- Running this skill is the user's ask to push the branch and open or
+  update its MR. Nothing else: no Linear writes, no GitLab notes.
+- Never force-push.
 - Take the tracker and `<KEY>` from the "Issue tracker" table in
   `CLAUDE.local.md`.
 - Run paths from `git rev-parse --show-toplevel`.
 - When the diff and notes or documentation disagree, defer to the diff.
+- When the user asks only for the description, stop after step 7.
 
 ## Steps
 
@@ -26,11 +29,12 @@ The git diff shows exactly what changed; do not repeat it.
    `issues/` file from
    `grep -rliE '^(issue|linear): *<key>-<n> *$' .scratch/*/issues/`.
    None: ask. Never guess one.
-
 2. **Gather.** Read `git log main..HEAD`, `git diff main...HEAD` (every
    hunk), `git status`, and the ticket's scratch files (in an epic: its
    `issues/`, `decisions/` and `plans/` files, and its section of
-   `changes.md`). No ticket file: fetch the issue with `get_issue`.
+   `changes.md`). No ticket file: fetch the issue with `get_issue`. Look
+   for an open MR with
+   `glab mr list --source-branch <branch> --output json`.
 3. **Tests.** Don't run them. Ask with AskUserQuestion: "All green",
    "Some failing" or "Not run yet".
 4. **Write** to the template below. Drop empty sections, headings included.
@@ -42,7 +46,38 @@ The git diff shows exactly what changed; do not repeat it.
    them to a teammate at their desk. Rewrite any sentence you'd run out of
    breath on, any sentence joined with a semicolon, and any run of
    sentences with the same length and shape.
-7. **Reply** as below, and nothing else.
+7. **Save** the description, without the title line, to the ticket's
+   `mr.md` (`mrs/<KEY>-<n>-<slug>.md` in an epic), with the scratch
+   frontmatter. Show the title and description with `send_to_user` in a
+   fenced `markdown` block (four backticks if it holds a three-backtick
+   fence), and above it, when it applies:
+   `Uncommitted changes, left out: <files>.`
+8. **Confirm.** Ask with AskUserQuestion: "Create the MR" (or "Update the
+   MR !<iid>" when step 2 found one), "Create as draft", or "Edit first".
+   On edits, apply them to `mr.md` and ask again.
+9. **Push.** When `git status -sb` shows the branch behind or diverged
+   from its upstream, stop and report it. Otherwise
+   `git push -u origin HEAD`. When the push is rejected, report it and
+   stop.
+10. **Open.** Pass the description with `--description-file`, stripped of
+    its frontmatter.
+    New MR, plus `--draft` when chosen:
+
+    ```sh
+    glab mr create --source-branch <branch> --target-branch main \
+      --title "<title>" --description-file <file> \
+      --assignee "$(glab api user | jq -r .username)" --yes
+    ```
+
+    Existing MR:
+
+    ```sh
+    glab mr update <iid> --title "<title>" --description-file <file>
+    ```
+
+    Report the MR URL.
+11. **Feedback.** When the repo has an `mr-feedback` skill, invoke it with
+    the MR's iid. Otherwise stop.
 
 ## Template
 
@@ -77,6 +112,7 @@ The git diff shows exactly what changed; do not repeat it.
 
 **Title.** The key and what the MR does, sentence case. A bug names the
 fix: `GRO-12 Fix the Profile project dropdown for masquerading superusers`.
+It becomes the MR title; the description starts at the summary.
 
 **Summary.** A short paragraph of two or three sentences. Start with the
 problem the ticket describes, in its words. Then say what a user will
@@ -160,15 +196,3 @@ green"; otherwise leave it `[ ]`.
 terms in `.local/CONTEXT.md`. Never write: implementation history,
 decisions made while building, copy changes, what stayed the same, or file
 walkthroughs.
-
-## Reply
-
-The description in a fenced code block tagged `markdown`, so it copies as
-raw text. Use a four-backtick fence if the description contains a
-three-backtick one.
-
-Above the block, only when it applies:
-
-```markdown
-- Uncommitted changes, left out: <files>.
-```
