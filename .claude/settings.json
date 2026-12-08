@@ -7,6 +7,9 @@
     "deny": [],
     "additionalDirectories": [
       "~/.scratch"
+    ],
+    "allow": [
+      "mcp__codegraph__*"
     ]
   },
   "model": "opus",
@@ -46,5 +49,17 @@
   "cleanupPeriodDays": 90,
   "theme": "auto",
   "preferredNotifChannel": "notifications_disabled",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codegraph prompt-hook"
+          }
+        ]
+      }
+    ]
+  }
 }

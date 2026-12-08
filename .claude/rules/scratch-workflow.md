@@ -10,7 +10,7 @@ else about tickets, plans and notes is defined here. Detail lives in
 Never create, edit, transition, comment on or label a tracker issue unless the
 user gives permission. Where a skill says to write to the tracker, write a
 markdown file under `.scratch/` instead, and the user promotes it by hand.
-`/start-ticket` may move the user's own unstarted ticket to In Progress.
+`/start-ticket` may assign the ticket to the user and move it to In Progress.
 
 ## Grilling produces decisions and a plan, not a spec
 

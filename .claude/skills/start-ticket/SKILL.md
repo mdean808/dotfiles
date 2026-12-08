@@ -71,7 +71,7 @@ Write the brief for fast reading:
   any) and **Today** (how things work now).
 - Use the terms in `CONTEXT.md` at the repo root when it exists.
 - A flagged ticket (In Review, Done, Canceled, Duplicate, or assigned to
-  someone else) leads the setup sentences with that fact.
+  someone else before step 5) leads the setup sentences with that fact.
 
 The brief is a plain text reply that ends your turn. It closes with the line
 "Start a grilling session?" and nothing after it: no tool call, no list of
@@ -87,8 +87,9 @@ and the problem sentences, and ends with "Start a grilling session?".
   key. This skill supports Linear. Any other tracker, or no table: say so and
   stop.
 - The tracker is read-only except for one write the user has pre-approved:
-  moving their own Todo ticket to In Progress (step 5). Make that move without
-  asking. Every other tracker write stays off limits.
+  assigning the ticket to them and moving it to In Progress (step 5), whoever
+  it was assigned to and whatever its status. Make that write without asking.
+  Every other tracker write stays off limits.
 - Load the Linear tool schemas with one ToolSearch call before the first
   Linear call.
 - Run every path relative to the repo root (`git rev-parse --show-toplevel`).
@@ -178,11 +179,12 @@ show the user and ask how to proceed before switching.
 
 Done when: `git branch --show-current` prints the ticket's branch.
 
-### 5. Move it to In Progress
+### 5. Assign it and move it to In Progress
 
-Only when the ticket is in Todo or Backlog and assigned to the user:
-`save_issue` with the issue id and `state: In Progress`. A failed call: note
-it for the setup sentences and carry on.
+`save_issue` with the issue id, `assignee: me` and `state: In Progress`, even
+when it is already assigned or in that state. Note the previous assignee and
+status for the setup sentences. A failed call: note it for the setup
+sentences and carry on.
 
 ### 6. Write the ticket snapshot
 
@@ -225,7 +227,7 @@ status: needs-triage
 - Labels: <other labels>
 - Priority: <priority>
 - Status: <status after step 5>
-- Assignee: <name>
+- Assignee: <assignee after step 5>
 - Project: <project>
 - Parent: <key>: <title>
 - Link: <issue URL>

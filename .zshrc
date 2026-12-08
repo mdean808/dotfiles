@@ -58,6 +58,11 @@ export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
 
+# lazygit
+LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
+[[ -f $HOME/.cache/nvim/lazygit-theme.yml ]] && LG_CONFIG_FILE+=",$HOME/.cache/nvim/lazygit-theme.yml"
+export LG_CONFIG_FILE
+
 # zoxide
 [[ -n $CLAUDECODE ]] || eval "$(zoxide init zsh)"
 

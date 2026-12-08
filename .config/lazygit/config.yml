@@ -1,0 +1,4 @@
+gui:
+  nerdFontsVersion: "3"
+  spinner:
+    rate: 360
