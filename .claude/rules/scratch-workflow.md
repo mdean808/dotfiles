@@ -115,8 +115,6 @@ per-ticket file named after the ticket:
 - Unticketed bugs go in `.scratch/bugs/<slug>.md`, one per bug, with
   `status: needs-triage` and no `issue:` key. Search the tracker and
   `.scratch/bugs/` first. Once filed, the bug moves to its ticket directory.
-- QA notes are `qa.md` beside the ticket's other files (`qa/<KEY>-<n>-<slug>.md`
-  in an epic).
 
 ## Frontmatter
 
