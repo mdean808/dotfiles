@@ -24,7 +24,13 @@ three different things. This skill counters those habits in three ways:
 
 Fix all the copy in the area you were asked to work on, including text
 that was already there. Shipped text can still be wrong, and a model often
-wrote it. Leave text outside that area alone.
+wrote it. Leave text outside that area alone. If no area was named, work
+on all the copy in the project.
+
+Run the whole skill without stopping. Don't ask the user to confirm the
+scope, approve a draft or choose between options. Where a choice is open,
+take the option that best fits the examples and the product's existing
+words.
 
 ## Steps
 
@@ -70,7 +76,7 @@ wrote it. Leave text outside that area alone.
 
 ## Output
 
-For UI strings, show a table with the current and proposed text of each
-string. Write "Delete" as the proposed text for each line you cut. Then
-apply the changes the user approves. For a README or docs, write the
-file, then list what you cut and why, in one sentence for each cut.
+Apply every change, then report. For UI strings, show a table with the
+old and new text of each string, and write "Deleted" as the new text for
+each line you cut. For a README or docs, list what you cut and why, in
+one sentence for each cut.
