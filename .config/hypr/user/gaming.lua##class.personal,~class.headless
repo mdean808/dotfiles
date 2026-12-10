@@ -1,2 +1,8 @@
 hl.env("__GL_SHADER_DISK_CACHE_SIZE", "10737418240")
 hl.env("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1")
+
+hl.window_rule({
+    name  = "rdr2-fullscreen",
+    match = { title = "^Red Dead Redemption 2$", xwayland = true },
+    fullscreen = true,
+})

@@ -127,6 +127,13 @@ step_t3() {
   bash -c '. "$HOME/.nvm/nvm.sh" && npm install -g t3'
 }
 
+step_codegraph() {
+  if bash -c '. "$HOME/.nvm/nvm.sh" && command -v codegraph' >/dev/null 2>&1; then
+    already 'codegraph is installed'
+  fi
+  bash -c '. "$HOME/.nvm/nvm.sh" && npm install -g @colbymchenry/codegraph'
+}
+
 step_uv() {
   if have uv || [ -x "$HOME/.local/bin/uv" ]; then already 'uv is installed'; fi
   curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
@@ -258,6 +265,7 @@ common_steps() {
   run nvm 'install nvm, the Node version manager'
   run node 'install the latest Node.js with nvm' nvm
   run t3 'install T3 Code with npm' node
+  run codegraph 'install CodeGraph, the code index Claude Code reads' node
   run uv 'install uv for Python'
   run bun 'install Bun' packages
   run go 'install Go into /usr/local/go'
