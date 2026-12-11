@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Claude usage for the wallpaper every 3 minutes
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=3min
+
+[Install]
+WantedBy=graphical-session.target

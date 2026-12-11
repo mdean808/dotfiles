@@ -287,6 +287,17 @@ EOF
   note "cloned$_cloned"
 }
 
+step_usage_wallpaper() {
+  _dir="$HOME/.local/share/usage-wallpaper"
+  is_class headless && skip 'desktop only'
+  python3 -c 'import PIL' 2>/dev/null || fail 'needs Pillow: install python3-pil or python-pillow'
+  if systemctl --user is-enabled --quiet usage-wallpaper.timer 2>/dev/null; then
+    already 'the usage wallpaper timer is enabled'
+  fi
+  systemctl --user link "$_dir/usage-wallpaper.service"
+  systemctl --user enable "$_dir/usage-wallpaper.timer"
+}
+
 manual_steps() { :; }
 
 common_steps() {
@@ -312,6 +323,7 @@ common_steps() {
   run tailscale_service 'enable and start tailscaled' tailscale packages
   run login_shell 'make zsh your login shell' packages
   desktop_only font_cache 'rebuild the font cache'
+  work_only usage_wallpaper 'colour the wallpaper by Claude usage'
   manual_steps
   if ! grep -Eqs '^[[:space:]]*api_key[[:space:]]*=[[:space:]]*[^[:space:]]' "$HOME/.wakatime.cfg"; then
     todo 'Set api_key under [settings] in ~/.wakatime.cfg'

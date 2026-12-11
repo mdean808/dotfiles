@@ -1,0 +1,8 @@
+[Unit]
+Description=Recolour the wallpaper to match Claude 5-hour usage
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/.local/share/usage-wallpaper/usage_wallpaper.py
