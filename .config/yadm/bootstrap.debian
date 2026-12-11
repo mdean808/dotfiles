@@ -1,15 +1,17 @@
 #!/bin/sh
 
 apt_install() {
-  _missing=
+  _missing= _excluded= _count=0
   for _pkg in "$@"; do
+    case "$_pkg" in *-) _excluded="$_excluded $_pkg"; continue ;; esac
+    _count=$((_count + 1))
     dpkg-query -W -f='${Status}' "$_pkg" 2>/dev/null | grep -q 'ok installed' \
       || _missing="$_missing $_pkg"
   done
-  if [ -z "$_missing" ]; then already "all $# packages are installed"; fi
+  if [ -z "$_missing" ]; then already "all $_count packages are installed"; fi
   printf 'Installing:%s\n' "$_missing"
   sudo apt-get update
-  sudo apt-get install -y $_missing
+  sudo apt-get install -y $_missing $_excluded
 }
 
 step_packages() {
@@ -26,14 +28,85 @@ step_slack() {
 }
 
 step_vicinae() {
-  if have vicinae && systemctl --user is-enabled --quiet vicinae; then
-    already 'vicinae is installed and enabled'
+  _units="$HOME/.config/systemd/user"
+  _gnome="$_units/gnome-session.target.wants/vicinae.service"
+  _graphical="$_units/graphical-session.target.wants/vicinae.service"
+  if have vicinae && [ -e "$_gnome" ] && [ ! -e "$_graphical" ]; then
+    already 'vicinae is installed and starts with GNOME'
   fi
   if ! have vicinae; then
     curl -fsSL https://vicinae.com/install.sh | sudo bash
     sudo chmod -R a+rX /usr/local/lib/vicinae
   fi
-  systemctl --user enable --now vicinae
+  [ ! -e "$_graphical" ] || systemctl --user disable vicinae
+  systemctl --user add-wants gnome-session.target vicinae.service
+}
+
+hypr_pref=/etc/apt/preferences.d/hyprland-ppas.pref
+hypr_ppas='cppiber/hyprland duxlabs/dux-repo duxlabs/dms'
+
+step_hypr_pins() {
+  if cmp -s "$HOME/.config/yadm/hyprland-ppas.pref" "$hypr_pref"; then
+    already "$hypr_pref is current"
+  fi
+  sudo install -m 644 "$HOME/.config/yadm/hyprland-ppas.pref" "$hypr_pref"
+}
+
+step_hypr_repo() {
+  _missing=
+  for _ppa in $hypr_ppas; do
+    grep -qsE "launchpad(content)?\.net/$_ppa/ubuntu" /etc/apt/sources.list.d/* \
+      || _missing="$_missing $_ppa"
+  done
+  [ -n "$_missing" ] || already 'the Hyprland and Dux PPAs are added'
+  for _ppa in $_missing; do
+    sudo add-apt-repository -y -n "ppa:$_ppa"
+  done
+}
+
+step_hypr_packages() {
+  apt_install \
+    hyprland xdg-desktop-portal-hyprland hyprpolkitagent dms \
+    playerctl brightnessctl papirus-icon-theme fonts-iosevka \
+    sway-notification-center-
+}
+
+step_hypr_hold() {
+  _pkgs=$("$HOME/.local/bin/hypr-pkgs")
+  [ -n "$_pkgs" ] || fail 'hypr-pkgs printed no packages'
+  _held=$(apt-mark showhold)
+  _unheld=
+  for _pkg in $_pkgs; do
+    printf '%s\n' "$_held" | grep -qx "$_pkg" || _unheld="$_unheld $_pkg"
+  done
+  [ -n "$_unheld" ] || already 'every Hyprland and Dux package is held'
+  sudo apt-mark hold $_pkgs
+  _dir="$HOME/.local/share/hypr-debs/$(dpkg-query -W -f '${Version}' hyprland)"
+  mkdir -p "$_dir"
+  _uncached=
+  for _pkg in $_pkgs; do
+    _deb=$(dpkg-query -W -f '${Package}_${Version}_${Architecture}.deb' "$_pkg" | sed 's/:/%3a/')
+    cp "/var/cache/apt/archives/$_deb" "$_dir/" 2>/dev/null || _uncached="$_uncached $_pkg"
+  done
+  [ -z "$_uncached" ] || fail "no .deb in /var/cache/apt/archives to keep for rollback:$_uncached"
+  note "saved the .deb files to $_dir"
+}
+
+step_hypr_session_target() {
+  _target=/usr/lib/x86_64-linux-gnu/systemd/user/hyprland-session.target
+  _link=/etc/systemd/user/hyprland-session.target
+  if [ "$(readlink "$_link")" = "$_target" ]; then already "$_link is linked"; fi
+  sudo ln -sfn "$_target" "$_link"
+}
+
+step_hypr_services() {
+  _wants="$HOME/.config/systemd/user/hyprland-session.target.wants"
+  _missing=
+  for _unit in dms.service dsearch.service hyprpolkitagent.service; do
+    [ -e "$_wants/$_unit" ] || _missing="$_missing $_unit"
+  done
+  [ -n "$_missing" ] || already 'DMS, dsearch and the polkit agent start with Hyprland'
+  systemctl --user add-wants hyprland-session.target $_missing
 }
 
 step_keybindings() { "$HOME/.config/yadm/keybindings.sh"; }

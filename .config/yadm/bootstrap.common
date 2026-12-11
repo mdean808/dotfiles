@@ -253,6 +253,40 @@ step_hid_apple() {
 
 step_font_cache() { fc-cache -f; }
 
+step_dms_hypr() {
+  _dir="$HOME/.config/hypr/dms"
+  _missing=
+  for _name in colors cursor layout outputs windowrules binds; do
+    [ -e "$_dir/$_name.lua" ] || _missing="$_missing $_name"
+  done
+  if [ -z "$_missing" ] && [ -e "$_dir/input.lua" ]; then
+    already 'the DMS Hyprland files exist'
+  fi
+  for _name in $_missing; do
+    DMS_PRIVESC=sudo dms setup "$_name" </dev/null
+  done
+  mkdir -p "$_dir"
+  [ -e "$_dir/input.lua" ] || : >"$_dir/input.lua"
+}
+
+step_dms_plugins() {
+  _dir="$HOME/.config/dms/plugins"
+  _cloned=
+  while read -r _name _url; do
+    [ -e "$_dir/$_name/.git" ] && continue
+    rmdir "$_dir/$_name" 2>/dev/null || :
+    git clone --quiet "$_url" "$_dir/$_name"
+    _cloned="$_cloned $_name"
+  done <<EOF
+calculator https://github.com/rochacbruno/DankCalculator
+commandRunner https://github.com/devnullvoid/dms-command-runner
+dmsAirDrop https://github.com/Kratospidey/dms-airdrop
+emojiLauncher https://github.com/devnullvoid/dms-emoji-launcher
+EOF
+  [ -n "$_cloned" ] || already 'the DMS plugins are cloned'
+  note "cloned$_cloned"
+}
+
 manual_steps() { :; }
 
 common_steps() {

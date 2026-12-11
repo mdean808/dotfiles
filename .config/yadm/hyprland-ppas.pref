@@ -1,0 +1,23 @@
+Package: *
+Pin: release o=LP-PPA-cppiber-hyprland
+Pin-Priority: -1
+
+Package: *
+Pin: release o=LP-PPA-duxlabs-dux-repo
+Pin-Priority: -1
+
+Package: *
+Pin: release o=LP-PPA-duxlabs-dms
+Pin-Priority: -1
+
+Package: hyprland hyprland-data hyprland-guiutils hyprpolkitagent xdg-desktop-portal-hyprland wayland-protocols libhypr* libaquamarine* libudis86*
+Pin: release o=LP-PPA-cppiber-hyprland
+Pin-Priority: 500
+
+Package: dms quickshell matugen dux-search libcpptrace
+Pin: release o=LP-PPA-duxlabs-dux-repo
+Pin-Priority: 500
+
+Package: dms
+Pin: release o=LP-PPA-duxlabs-dms
+Pin-Priority: 500

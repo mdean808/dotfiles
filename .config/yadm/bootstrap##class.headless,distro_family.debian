@@ -30,9 +30,11 @@ step_sparse() {
     '!/.config/vicinae/' \
     '!/.config/xdg-terminals.list' \
     '!/.config/yadm/bootstrap##*arch' \
+    '!/.config/yadm/hyprland-ppas.pref' \
     '!/.config/yadm/keybindings.sh' \
     '!/.config/yadm/keyd-sync.sh' \
     '!/.config/yadm/workspaces.sh' \
+    '!/.local/bin/hypr-pkgs' \
     '!/.local/bin/remote-dev' \
     '!/.local/bin/spotify' \
     '!/.local/bin/startup-workspaces' \

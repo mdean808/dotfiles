@@ -43,9 +43,11 @@ step_sparse() {
     '!/.config/xdg-terminals.list' \
     '!/.config/yadm/bootstrap##*debian' \
     '!/.config/yadm/bootstrap.debian' \
+    '!/.config/yadm/hyprland-ppas.pref' \
     '!/.config/yadm/keybindings.sh' \
     '!/.config/yadm/keyd-sync.sh' \
     '!/.config/yadm/workspaces.sh' \
+    '!/.local/bin/hypr-pkgs' \
     '!/.local/bin/remote-dev' \
     '!/.local/bin/spotify' \
     '!/.local/bin/startup-workspaces' \

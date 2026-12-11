@@ -15,8 +15,16 @@ run fd 'link fdfind as fd'
 run vicinae_extension 'install and enable the vicinae GNOME extension'
 run slack 'install Slack'
 run zen 'install Zen browser'
-run vicinae 'install vicinae and start its user service'
+run vicinae 'install vicinae and start it with GNOME'
 run keybindings 'apply GNOME keybindings'
 run split_window 'enable the Split New Window GNOME extension'
 run workspaces 'pin apps to GNOME workspaces'
+run hypr_pins 'limit the Hyprland and Dux PPAs to the packages they supply'
+run hypr_repo 'add the Hyprland and Dux PPAs' hypr_pins
+run hypr_packages 'install Hyprland, Dux Shell and their tools' hypr_repo
+run hypr_hold 'hold the PPA packages and keep their .deb files for rollback' hypr_packages
+run hypr_session_target 'link hyprland-session.target where systemd looks for it' hypr_packages
+run hypr_services 'start DMS, dsearch and the polkit agent with Hyprland' hypr_packages
+run dms_hypr 'deploy the DMS Hyprland files that hyprland.lua loads' hypr_packages
+desktop_only dms_plugins 'clone the DMS plugins that come from git' packages
 common_steps
