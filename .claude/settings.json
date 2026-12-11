@@ -43,6 +43,13 @@
       "effortLevel": "medium"
     }
   },
+  "env": {
+    "IMPECCABLE_HOOK_DISABLED": "1"
+  },
+  "skillOverrides": {
+    "impeccable:impeccable": "user-invocable-only",
+    "impeccable": "user-invocable-only"
+  },
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
