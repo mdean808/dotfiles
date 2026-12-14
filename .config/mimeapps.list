@@ -18,7 +18,7 @@ x-scheme-handler/about=zen.desktop
 x-scheme-handler/unknown=zen.desktop
 x-scheme-handler/discord=vesktop.desktop
 video/mp4=mpv.desktop
-x-scheme-handler/slack=slack.desktop
+x-scheme-handler/slack=dev.slick.byoe.desktop
 video/matroska=mpv.desktop
 image/png=org.gnome.Loupe.desktop
 
@@ -30,4 +30,4 @@ x-scheme-handler/https=zen.desktop;app.zen_browser.zen.desktop;
 x-scheme-handler/mailto=app.zen_browser.zen.desktop;
 application/octet-stream=net.meshlab.MeshLab.desktop;
 x-scheme-handler/chrome=zen.desktop;
-x-scheme-handler/slack=slack.desktop;
+x-scheme-handler/slack=dev.slick.byoe.desktop;
