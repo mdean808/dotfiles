@@ -12,7 +12,7 @@ step_packages() {
     fail "no pacman is running but $_lock exists. Remove it with sudo rm $_lock"
   fi
   sudo pacman -Syu --needed --noconfirm \
-    zsh git curl wget unzip openssh base-devel python \
+    zsh git curl wget unzip openssh base-devel python python-pillow \
     neovim tmux lazygit github-cli glab zoxide ripgrep fd htop jq \
     docker docker-buildx docker-compose go uv bun pnpm \
     keyd ghostty fontconfig ttf-firacode-nerd spotify-launcher \
