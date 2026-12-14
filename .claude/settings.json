@@ -4,7 +4,12 @@
     "command": "~/.claude/bin/file-suggestion.sh"
   },
   "permissions": {
-    "deny": [],
+    "deny": [
+      "Workflow",
+      "ScheduleWakeup",
+      "ReportFindings",
+      "ListAgents"
+    ],
     "additionalDirectories": [
       "~/.scratch"
     ],
@@ -50,6 +55,12 @@
     "impeccable:impeccable": "user-invocable-only",
     "impeccable": "user-invocable-only"
   },
+  "syncClaudeAiSkills": false,
+  "deniedMcpServers": [
+    {
+      "serverName": "claude-artifacts"
+    }
+  ],
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
@@ -63,7 +74,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "codegraph prompt-hook"
+            "command": "~/.claude/bin/codegraph-prompt-hook.sh"
           }
         ]
       }

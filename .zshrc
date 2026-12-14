@@ -61,6 +61,7 @@ export PATH="$PNPM_HOME/bin:$PATH"
 # lazygit
 LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 [[ -f $HOME/.cache/nvim/lazygit-theme.yml ]] && LG_CONFIG_FILE+=",$HOME/.cache/nvim/lazygit-theme.yml"
+[[ -f $HOME/.config/lazygit/matugen.yml ]] && LG_CONFIG_FILE+=",$HOME/.config/lazygit/matugen.yml"
 export LG_CONFIG_FILE
 
 # zoxide

@@ -231,5 +231,7 @@
   "muxCustomCommand": "",
   "greeterAutoLogin": false,
   "touchpadTapToClick": false,
-  "desktopWidgetInstances": []
+  "desktopWidgetInstances": [],
+  "acLockTimeout": 600,
+  "acPostLockMonitorTimeout": 60
 }
