@@ -48,6 +48,12 @@ hl.config({
 	render = {
 		cm_auto_hdr = 0,
 	},
+	gestures = {
+		workspace_swipe_create_new = false,
+		workspace_swipe_distance = 200,
+		workspace_swipe_cancel_ratio = 0.2,
+		workspace_swipe_min_speed_to_force = 5,
+	},
 	dwindle = {
 		preserve_split = true,
 	},

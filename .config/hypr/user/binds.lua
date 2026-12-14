@@ -33,8 +33,30 @@ for _, keys in ipairs(removed) do
 	hl.unbind(keys)
 end
 
-hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ workspace = "e-1" }), { description = "Previous workspace" })
-hl.bind("SUPER + SHIFT + L", hl.dsp.focus({ workspace = "e+1" }), { description = "Next workspace" })
+local function focus_adjacent_workspace(step)
+	return function()
+		local current = hl.get_active_workspace()
+		if not current or not current.monitor then
+			return
+		end
+		local target
+		for _, workspace in ipairs(hl.get_workspaces()) do
+			local id = workspace.id
+			local on_same_monitor = workspace.monitor and workspace.monitor.name == current.monitor.name
+			if id and id > 0 and on_same_monitor and (id - current.id) * step > 0 then
+				if not target or math.abs(id - current.id) < math.abs(target - current.id) then
+					target = id
+				end
+			end
+		end
+		if target then
+			hl.dispatch(hl.dsp.focus({ workspace = tostring(target) }))
+		end
+	end
+end
+
+hl.bind("SUPER + SHIFT + H", focus_adjacent_workspace(-1), { description = "Previous workspace" })
+hl.bind("SUPER + SHIFT + L", focus_adjacent_workspace(1), { description = "Next workspace" })
 
 local function center(window)
 	local at, size = window.at, window.size

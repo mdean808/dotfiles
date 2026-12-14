@@ -70,7 +70,7 @@
       "widgetOutlineThickness": 1,
       "fontScale": 1,
       "iconScale": 1,
-      "autoHide": false,
+      "autoHide": true,
       "autoHideStrict": false,
       "autoHideDelay": 250,
       "showOnWindowsOpen": false,
@@ -233,5 +233,9 @@
   "touchpadTapToClick": false,
   "desktopWidgetInstances": [],
   "acLockTimeout": 600,
-  "acPostLockMonitorTimeout": 60
+  "acPostLockMonitorTimeout": 60,
+  "acSuspendTimeout": 900,
+  "batteryLockTimeout": 900,
+  "batterySuspendTimeout": 900,
+  "lockBeforeSuspend": true
 }

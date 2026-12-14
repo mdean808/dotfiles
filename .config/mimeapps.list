@@ -19,6 +19,8 @@ x-scheme-handler/unknown=zen.desktop
 x-scheme-handler/discord=vesktop.desktop
 video/mp4=mpv.desktop
 x-scheme-handler/slack=slack.desktop
+video/matroska=mpv.desktop
+image/png=org.gnome.Loupe.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;app.zen_browser.zen.desktop;

@@ -20,5 +20,16 @@
   },
   "dmsAirDrop": {
     "enabled": true
+  },
+  "screenCaptureToolbar": {
+    "enabled": true,
+    "mediaMode": "video",
+    "isVideoMode": true,
+    "videoFormat": "mp4",
+    "videoQuality": "very_high",
+    "videoFPS": 30,
+    "recordMic": true,
+    "showRecPill": false,
+    "showNotify": false
   }
 }
