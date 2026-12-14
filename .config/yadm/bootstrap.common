@@ -184,6 +184,44 @@ step_zen() {
   sudo flatpak install -y --noninteractive flathub app.zen_browser.zen
 }
 
+step_slick() {
+  _app="$HOME/.local/share/slick/app"
+  if [ -x "$_app/slick" ]; then already 'Slick is installed and updates itself'; fi
+  [ "$(uname -m)" = x86_64 ] || skip "Slick has no prebuilt release for $(uname -m)"
+  if ! gh auth status >/dev/null 2>&1; then
+    todo 'Run gh auth login so bootstrap can verify the Slick download, then run yadm bootstrap again'
+    fail 'gh is not logged in, so the Slick download cannot be verified'
+  fi
+  _url=$(curl -fsSL https://api.github.com/repos/3kh0/slick/releases/latest \
+    | jq -r '.assets[].browser_download_url | select(endswith("-linux-x64.tar.gz"))')
+  [ -n "$_url" ] || fail 'the latest Slick release has no linux-x64 tarball'
+  _tmp=$(mktemp -d)
+  trap 'rm -rf "$_tmp"' EXIT
+  fetch "$_url" "$_tmp/slick.tar.gz"
+  gh attestation verify "$_tmp/slick.tar.gz" -R 3kh0/slick
+  tar -xzf "$_tmp/slick.tar.gz" -C "$_tmp"
+  mkdir -p "$(dirname "$_app")"
+  mv "$_tmp/Slick" "$_app"
+  for _size in 16 32 64 128 256 512; do
+    install -D -m 644 "$_app/resources/icons/$_size.png" \
+      "$HOME/.local/share/icons/hicolor/${_size}x$_size/apps/slick.png"
+  done
+  mkdir -p "$HOME/.local/share/applications"
+  cat >"$HOME/.local/share/applications/dev.slick.byoe.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Slick
+Comment=Slack client mod (BYOE)
+Exec="$_app/slick" %U
+Icon=slick
+Terminal=false
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/slack;
+StartupWMClass=Slick
+EOF
+  todo 'Open Slick and sign in to Slack'
+}
+
 step_keyd() {
   if cmp -s "$HOME/.config/keyd/default.conf" /etc/keyd/default.conf \
     && systemctl is-enabled --quiet keyd; then

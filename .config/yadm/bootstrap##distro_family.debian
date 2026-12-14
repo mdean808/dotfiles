@@ -14,6 +14,7 @@ run nerd_font 'install FiraCode Nerd Font'
 run fd 'link fdfind as fd'
 run vicinae_extension 'install and enable the vicinae GNOME extension'
 run slack 'install Slack'
+run slick 'install Slick, the Slack client mod that matugen themes' packages slack gh
 run zen 'install Zen browser'
 run vicinae 'install vicinae and start it with GNOME'
 run keybindings 'apply GNOME keybindings'
