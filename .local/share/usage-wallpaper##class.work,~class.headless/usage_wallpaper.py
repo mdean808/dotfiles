@@ -15,6 +15,7 @@ SEED = 7
 CREDENTIALS = Path.home() / ".claude/.credentials.json"
 CACHE = Path.home() / ".cache/usage-wallpaper"
 STATE = CACHE / "state.json"
+DMS_SESSION = Path.home() / ".local/state/dms/session.json"
 USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 
 KEYFRAMES = [
@@ -130,11 +131,34 @@ def last_level():
         return None
 
 
+def call_wallpaper_ipc(*args):
+    result = subprocess.run(
+        ["dms", "ipc", "call", "wallpaper", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    if result.stdout.startswith("ERROR"):
+        raise RuntimeError(result.stdout.strip())
+
+
+def set_wallpaper(path):
+    try:
+        session = json.loads(DMS_SESSION.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        session = {}
+    if session.get("perMonitorWallpaper"):
+        for screen in session.get("monitorWallpapers", {}):
+            call_wallpaper_ipc("setFor", screen, str(path))
+    else:
+        call_wallpaper_ipc("set", str(path))
+
+
 def apply(level):
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"blobs-{level:03d}.png"
     render_blobs(level).save(path)
-    subprocess.run(["dms", "ipc", "call", "wallpaper", "set", str(path)], check=True)
+    set_wallpaper(path)
     for old in CACHE.glob("blobs-*.png"):
         if old != path:
             old.unlink()
