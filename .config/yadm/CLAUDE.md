@@ -22,7 +22,7 @@ One repo serves every machine. Any of these can be the one you're on:
 | Headless Ubuntu server | `bootstrap##class.headless,distro_family.debian` |
 | Arch desktop, personal or work | `bootstrap##distro_family.arch` |
 | Ubuntu desktop or laptop (GNOME) | `bootstrap##distro_family.debian` |
-| macOS laptop | None yet |
+| macOS laptop | `bootstrap##os.Darwin` |
 | Windows | None yet |
 
 Never assume which machine this is, and never write it into this file.
@@ -82,16 +82,24 @@ The run lists are in the table under Machines. The shared files are:
 - `desktop_only` wraps `run` and skips the step on `headless`.
   `work_only` wraps `run` and skips it unless the class is `work`.
   `personal_only` wraps `run` and skips it unless the class is `personal`.
+  `linux_only` wraps any of these (`linux_only run ...`,
+  `linux_only desktop_only ...`) and skips the step outside Linux.
 - `step_ssh` checks SSH access to GitHub, and to GitLab on `work`. In a
   terminal it offers to create a key and waits while you add it.
   `nvim_remote` and `scratch` need it.
 - A step for every machine goes in `bootstrap.common` with a `run` line in
   `common_steps`. A Debian-only step goes in `bootstrap.debian`, with a
   `run` line in each Debian bootstrap that needs it. An Arch-only step goes
-  in the Arch file that needs it.
+  in the Arch file that needs it, and a macOS-only step in
+  `bootstrap##os.Darwin`. A common step that only works on Linux runs
+  through `linux_only`.
 - Packages: the apt list in `bootstrap.debian`'s `step_packages`, the
-  headless Debian file's own apt list, and the pacman list in each Arch
-  file.
+  headless Debian file's own apt list, the pacman list in each Arch
+  file, and `brew_formulae` in `bootstrap##os.Darwin`.
+- macOS has no DMS, so `bootstrap##os.Darwin` builds `dank16` from
+  `dank16/main.go` inside a dux-shell checkout, and
+  `~/.local/bin/setwall` (`setwall##os.Darwin`) runs matugen with the
+  `dank16term` palette the matugen templates read.
 - A distro file sources `bootstrap.common` (and `bootstrap.debian`), may
   override a step such as `step_packages` or `manual_steps`, runs its own
   steps, then ends with `common_steps`. `manual_steps` adds items with

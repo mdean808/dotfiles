@@ -1,0 +1,162 @@
+#!/bin/sh
+
+. "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/bootstrap.common"
+
+PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$PATH"
+export PATH
+
+brew_formulae='neovim tmux lazygit gh zoxide ripgrep fd jq go pnpm yazi yadm'
+
+step_brew() {
+  have brew || stop 'Homebrew is missing. Install it from https://brew.sh, then run yadm bootstrap again'
+  grep -qs 'brew shellenv' "$HOME/.zprofile" \
+    || todo 'Add eval "$(/opt/homebrew/bin/brew shellenv)" to ~/.zprofile so zsh finds Homebrew'
+  already "$(brew --version | head -n 1) is installed"
+}
+
+# yadm alt still reads alternates that sparse-checkout leaves out, and fails
+# on a missing template, so every alternate that can match on macOS stays in.
+sparse_patterns() {
+  printf '%s\n' '/*' \
+    '!/.config/autostart/' \
+    '!/.config/dms/' \
+    '!/.config/environment.d/' \
+    '!/.config/fontconfig/' \
+    '!/.config/ghostty/config.ghostty' \
+    '!/.config/heroic/' \
+    '!/.config/hypr/dms/' \
+    '!/.config/hypr/hyprland.lua' \
+    '!/.config/hypr/user/binds.lua' \
+    '!/.config/hyprfm/' \
+    '!/.config/keyd/' \
+    '!/.config/mimeapps.list' \
+    '!/.config/spicetify/' \
+    '!/.config/vesktop/' \
+    '!/.config/vicinae/' \
+    '!/.config/xdg-terminals.list' \
+    '!/.config/yadm/bootstrap##*arch' \
+    '!/.config/yadm/bootstrap##*debian' \
+    '!/.config/yadm/bootstrap.debian' \
+    '!/.config/yadm/dms-settings-filter.sh' \
+    '!/.config/yadm/hyprland-ppas.pref' \
+    '!/.config/yadm/keybindings.sh' \
+    '!/.config/yadm/keyd-sync.sh' \
+    '!/.config/yadm/workspaces.sh' \
+    '!/.local/bin/hypr-pkgs' \
+    '!/.local/bin/spotify' \
+    '!/.local/bin/startup-workspaces' \
+    '!/.local/share/applications/' \
+    '!/.local/share/gnome-shell/'
+}
+
+# yadm runs alt after every git command and prints each alternate it skips
+# on stdout, so output that a step parses comes from git directly.
+yadm_git() { git --git-dir="$(yadm introspect repo)" "$@"; }
+
+step_sparse() {
+  cd "$HOME"
+  if [ "$(yadm_git sparse-checkout list 2>/dev/null)" = "$(sparse_patterns)" ]; then
+    already 'the Linux-only files are already left out'
+  fi
+  sparse_patterns | yadm_git sparse-checkout set --no-cone --stdin
+}
+
+step_conflicts() {
+  cd "$HOME"
+  _differ=$(yadm_git diff --name-only)
+  _blocked=$(yadm alt 2>&1 | sed -n "s|^Skipping alt .* as $HOME/\(.*\) exists\$|\1|p")
+  if [ -z "$_differ$_blocked" ]; then already 'every tracked file matches the repo'; fi
+  for _file in $_differ; do printf 'differs from the repo: ~/%s\n' "$_file"; done
+  for _file in $_blocked; do printf 'blocks a yadm alternate: ~/%s\n' "$_file"; done
+  [ -z "$_differ" ] \
+    || todo 'Compare each file that differs with yadm diff -- <file>, then keep the repo copy with yadm checkout -- <file>'
+  [ -z "$_blocked" ] \
+    || todo 'Move each file that blocks a yadm alternate aside, then run yadm alt to link the repo copy'
+  skip 'some local files differ from the repo, see the list above'
+}
+
+step_packages() {
+  _missing=
+  for _pkg in $brew_formulae; do
+    brew list --formula "$_pkg" >/dev/null 2>&1 || _missing="$_missing $_pkg"
+  done
+  _ghostty=
+  [ -d /Applications/Ghostty.app ] || _ghostty=ghostty
+  if [ -z "$_missing$_ghostty" ]; then already 'all Homebrew packages and Ghostty are installed'; fi
+  [ -z "$_missing" ] || brew install $_missing
+  [ -z "$_ghostty" ] || brew install --cask ghostty
+}
+
+step_matugen() {
+  if have matugen; then
+    case "$(matugen --version | awk '{ print $2 }')" in
+      [4-9].* | [1-9][0-9]*) already "$(matugen --version) is installed" ;;
+    esac
+  fi
+  have cargo || brew install rust
+  cargo install --locked --root "$HOME/.local" matugen
+}
+
+step_dank16() {
+  _bin="$HOME/.local/bin/dank16"
+  if [ -x "$_bin" ]; then already 'dank16 is built'; fi
+  _tmp=$(mktemp -d)
+  trap 'rm -rf "$_tmp"' EXIT
+  git clone --quiet --depth 1 https://github.com/duxlabs-dev/dux-shell.git "$_tmp/dux-shell"
+  mkdir -p "$_tmp/dux-shell/core/cmd/dank16" "$HOME/.local/bin"
+  cp "$HOME/.config/yadm/dank16/main.go" "$_tmp/dux-shell/core/cmd/dank16/main.go"
+  (cd "$_tmp/dux-shell/core" && CGO_ENABLED=0 go build -o "$_bin" ./cmd/dank16)
+}
+
+step_theme() {
+  if [ -s "$HOME/.config/ghostty/matugen.ghostty" ]; then already 'matugen has written the app themes'; fi
+  "$HOME/.local/bin/setwall"
+}
+
+step_go() {
+  if have go; then already "$(go env GOVERSION) is installed by Homebrew"; fi
+  fail 'go is missing. It comes from the packages step'
+}
+
+step_smug() {
+  if [ -x "$HOME/go/bin/smug" ]; then already 'smug is installed'; fi
+  go install github.com/ivaaaan/smug@latest
+}
+
+step_pnpm() {
+  if have pnpm; then already 'pnpm is installed by Homebrew'; fi
+  fail 'pnpm is missing. It comes from the packages step'
+}
+
+step_docker() {
+  if ! have docker; then
+    todo 'Install Docker Desktop or OrbStack to get docker'
+    skip 'docker is not installed'
+  fi
+  already "$(docker --version | cut -d, -f1) is installed"
+}
+
+step_tailscale() {
+  if ! have tailscale; then
+    todo 'Install Tailscale from https://tailscale.com/download/mac'
+    skip 'tailscale is not installed'
+  fi
+  tailscale ip >/dev/null 2>&1 || todo 'Open Tailscale and log in to join your tailnet'
+  already 'Tailscale is installed'
+}
+
+manual_steps() {
+  if is_class personal || is_class work; then return 0; fi
+  todo 'Set the machine class for git identity: yadm config --add local.class personal && yadm alt'
+}
+
+run brew 'check that Homebrew is installed'
+run sparse 'drop Linux-only files from the yadm checkout' brew
+run conflicts 'list local files that differ from the repo' sparse
+run packages 'install Homebrew packages and Ghostty' brew
+run matugen 'install matugen with cargo into ~/.local/bin' packages
+run dank16 'build dank16, the DMS terminal palette for matugen' packages
+run theme 'theme the apps from the current wallpaper with matugen' matugen dank16
+run docker 'check that docker is installed'
+run tailscale 'check that Tailscale is installed'
+common_steps

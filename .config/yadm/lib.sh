@@ -131,6 +131,14 @@ personal_only() {
   fi
 }
 
+linux_only() {
+  if [ "$(uname -s)" = Linux ]; then
+    "$@"
+  else
+    result off "$2" "$3" 'Linux only'
+  fi
+}
+
 finish() {
   printf '\n'
   awk -F '\t' -v bold="$_bold" -v dim="$_dim" -v red="$_red" \

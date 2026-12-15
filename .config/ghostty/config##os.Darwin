@@ -1,0 +1,17 @@
+keybind = ctrl+super+h=goto_split:left
+keybind = ctrl+super+l=goto_split:right
+keybind = ctrl+super+k=goto_split:top
+keybind = ctrl+super+j=goto_split:bottom
+keybind = ctrl+super+backslash=new_split:right
+keybind = ctrl+super+minus=new_split:down
+macos-titlebar-style = tabs
+theme = TokyoNight Moon
+
+# Session restore keeps previous directories when quitting/reopening
+window-save-state = always
+
+# New tabs and windows open in home directory
+window-inherit-working-directory = false
+
+auto-update-channel = tip
+config-file = ?matugen.ghostty

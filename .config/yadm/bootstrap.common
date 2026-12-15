@@ -42,7 +42,13 @@ step_zsh_defer() {
 }
 
 step_nvim_config() {
-  if [ -d "$HOME/.config/nvim" ]; then already '~/.config/nvim exists'; fi
+  case "$(git -C "$HOME/.config/nvim" remote get-url origin 2>/dev/null)" in
+    "$nvim_https" | "$nvim_ssh") already '~/.config/nvim is the nvim-config clone' ;;
+  esac
+  if [ -e "$HOME/.config/nvim" ]; then
+    todo 'Move ~/.config/nvim aside with mv ~/.config/nvim ~/.config/nvim.bak, then run yadm bootstrap again to clone nvim-config'
+    skip '~/.config/nvim holds a config that is not mdean808/nvim-config'
+  fi
   git clone "$nvim_https" "$HOME/.config/nvim"
 }
 
@@ -256,10 +262,18 @@ step_tailscale_service() {
   tailscale ip >/dev/null 2>&1 || todo 'Run sudo tailscale up to join your tailnet'
 }
 
+login_shell_of() {
+  if have getent; then
+    getent passwd "$1" | cut -d: -f7
+  else
+    dscl . -read "/Users/$1" UserShell | sed 's/^UserShell: //'
+  fi
+}
+
 step_login_shell() {
   _zsh=$(command -v zsh)
   _me=$(id -un)
-  if [ "$(getent passwd "$_me" | cut -d: -f7)" = "$_zsh" ]; then
+  if [ "$(login_shell_of "$_me")" = "$_zsh" ]; then
     already "login shell is $_zsh"
   fi
   if ! grep -qxF "$_zsh" /etc/shells; then
@@ -355,13 +369,13 @@ common_steps() {
   run smug 'install smug for tmux sessions' go
   run pnpm 'install pnpm'
   run claude 'install Claude Code'
-  desktop_only keyd 'install the keyd config and enable keyd'
-  run hid_apple 'make keyboards with an Apple USB ID send F1-F12 first'
-  run docker_service 'start docker and add you to the docker group' docker packages
-  run tailscale_service 'enable and start tailscaled' tailscale packages
+  linux_only desktop_only keyd 'install the keyd config and enable keyd'
+  linux_only run hid_apple 'make keyboards with an Apple USB ID send F1-F12 first'
+  linux_only run docker_service 'start docker and add you to the docker group' docker packages
+  linux_only run tailscale_service 'enable and start tailscaled' tailscale packages
   run login_shell 'make zsh your login shell' packages
-  desktop_only font_cache 'rebuild the font cache'
-  work_only usage_wallpaper 'colour the wallpaper by Claude usage'
+  linux_only desktop_only font_cache 'rebuild the font cache'
+  linux_only work_only usage_wallpaper 'colour the wallpaper by Claude usage'
   manual_steps
   if ! grep -Eqs '^[[:space:]]*api_key[[:space:]]*=[[:space:]]*[^[:space:]]' "$HOME/.wakatime.cfg"; then
     todo 'Set api_key under [settings] in ~/.wakatime.cfg'

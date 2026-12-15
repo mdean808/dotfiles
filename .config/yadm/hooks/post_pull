@@ -28,9 +28,9 @@ step_nvim() {
 step_scratch() { "$HOME/.config/yadm/scratch.sh" pull; }
 
 title 'yadm post-pull'
-desktop_only keyd_sync 'copy the keyd config to /etc/keyd if it changed'
-desktop_only keybindings 'apply GNOME keybindings'
-desktop_only workspaces 'pin apps to GNOME workspaces'
+linux_only desktop_only keyd_sync 'copy the keyd config to /etc/keyd if it changed'
+linux_only desktop_only keybindings 'apply GNOME keybindings'
+linux_only desktop_only workspaces 'pin apps to GNOME workspaces'
 run nvim 'pull the Neovim config'
 work_only scratch 'pull the scratch notes'
 printf '\n'
