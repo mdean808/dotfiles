@@ -15,8 +15,16 @@ die() {
 command -v matugen >/dev/null || die 'matugen is not installed. Run yadm bootstrap'
 command -v dank16 >/dev/null || die 'dank16 is not installed. Run yadm bootstrap'
 
+aerial_preview() {
+  _store="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
+  _asset=$(plutil -extract AllSpacesAndDisplays.Desktop.Content.Choices.0.Configuration raw -o - "$_store" 2>/dev/null \
+    | base64 -D | plutil -extract assetID raw -o - - 2>/dev/null) || return 0
+  printf '%s' "/Library/Application Support/com.apple.idleassetsd/snapshots/asset-preview-$_asset.jpg"
+}
+
 image=$(osascript -e 'tell application "System Events" to get picture of current desktop')
-[ -f "$image" ] || die "the current wallpaper is not an image file: $image"
+[ -f "$image" ] || image=$(aerial_preview)
+[ -f "$image" ] || die 'found no image file or Aerial preview for the current wallpaper'
 
 # The same source color, scheme and mode DMS uses by default.
 set -- image "$image" -m "$mode" -t "$scheme" --source-color-index 0 -c "$config"
