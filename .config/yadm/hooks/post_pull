@@ -27,10 +27,16 @@ step_nvim() {
 
 step_scratch() { "$HOME/.config/yadm/scratch.sh" pull; }
 
+step_theme() {
+  if [ ! -x "$HOME/.local/bin/matugen-theme" ]; then skip 'DMS themes this machine'; fi
+  "$HOME/.local/bin/matugen-theme"
+}
+
 title 'yadm post-pull'
 linux_only desktop_only keyd_sync 'copy the keyd config to /etc/keyd if it changed'
 linux_only desktop_only keybindings 'apply GNOME keybindings'
 linux_only desktop_only workspaces 'pin apps to GNOME workspaces'
 run nvim 'pull the Neovim config'
+desktop_only theme 'rerun matugen on the current wallpaper'
 work_only scratch 'pull the scratch notes'
 printf '\n'

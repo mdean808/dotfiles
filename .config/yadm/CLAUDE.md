@@ -127,9 +127,10 @@ the bootstrap.
   git clones; `step_dms_plugins` in `bootstrap.common` clones those. It
   aborts the commit if the
   staged lines name a key, token, secret or password.
-- `hooks/post_pull`: on desktops, runs `keyd-sync.sh`, `keybindings.sh` and
-  `workspaces.sh` if present; pulls `~/.config/nvim`; on `work`, runs
-  `scratch.sh pull`.
+- `hooks/post_pull`: on Linux desktops, runs `keyd-sync.sh`,
+  `keybindings.sh` and `workspaces.sh` if present; pulls `~/.config/nvim`;
+  on desktops with `matugen-theme` (macOS), reruns it so pulled templates
+  apply; on `work`, runs `scratch.sh pull`.
 - `hooks/post_push`: commits and pushes `~/.config/nvim` (only if its origin
   is `mdean808/nvim-config`), listing the files it commits; on `work`, runs
   `scratch.sh push`.
