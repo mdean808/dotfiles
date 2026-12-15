@@ -139,7 +139,6 @@
     "--dt_color-theme-content-hgl-1": "{{colors.primary_fixed.default.hex}}",
     "--dt_color-theme-base-inv-hgl-1": "{{colors.surface_container_highest.default.hex}}",
     "--dt_color-theme-base-hgl-2": "{{colors.primary.default.hex}}",
-    "--dt_color-theme-base-inv-hgl-2": "{{colors.on_surface.default.hex}}",
     "--dt_color-theme-base-imp": "{{colors.error_container.default.hex}}",
     "--dt_color-theme-content-imp": "{{colors.on_error_container.default.hex}}",
     "--dt_color-theme-base-inv-imp": "{{colors.error_container.default.hex}}",
@@ -205,7 +204,6 @@
     ".p-theme_background,.p-theme_background:after{background:var(--slick-material-background) !important;}",
     ".p-view_contents--sidebar,.p-view_header,.p-outbox_page__tab-menu,.p-message_pane,.p-threads_view,.p-drafts_page,.p-sent_page{background:var(--slick-material-background) !important;}",
     ".p-view_header{border-bottom-color:var(--dt_color-otl-ter) !important;}",
-    ".c-message_kit__gutter__right{background:var(--slick-material-surface) !important;}",
     ".p-top_nav__search{background:var(--slick-material-elevated) !important;}",
     ".c-wysiwyg_container,.p-message_input__input_container_unstyled{background:var(--slick-material-elevated) !important;border-color:transparent !important;}",
     ".c-wysiwyg_container:focus-within{border-color:var(--slick-material-accent) !important;}",
@@ -269,6 +267,7 @@
     ".p-peek_card--activity [class^=peekBadgeItem__]{background:var(--slick-material-elevated) !important;color:var(--slick-material-foreground) !important;}",
     ".p-message_pane_input{background:var(--slick-material-background) !important;}",
     ".p-client_workspace__tabpanel,.p-view_contents--split{border-color:var(--slick-material-accent) !important;background:var(--slick-material-background) !important;}",
+    ".p-client_workspace__corner_border{border-color:var(--slick-material-accent) !important;}",
     ".p-tab_rail__button--active{background:var(--slick-material-accent) !important;}",
     ".p-ia__main_menu__custom_status_button{background:var(--slick-material-elevated) !important;}"
   ]

@@ -1,10 +1,10 @@
 [Default Applications]
 x-scheme-handler/bruno=bruno.desktop
-x-scheme-handler/http=app.zen_browser.zen.desktop
-application/xhtml+xml=app.zen_browser.zen.desktop
-text/html=app.zen_browser.zen.desktop
-x-scheme-handler/https=app.zen_browser.zen.desktop
-x-scheme-handler/mailto=zen.desktop;app.zen_browser.zen.desktop
+x-scheme-handler/http=zen.desktop
+application/xhtml+xml=zen.desktop
+text/html=zen.desktop
+x-scheme-handler/https=zen.desktop
+x-scheme-handler/mailto=zen.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/t3code=com.t3tools.T3Code.desktop
 x-scheme-handler/chrome=zen.desktop
@@ -18,16 +18,16 @@ x-scheme-handler/about=zen.desktop
 x-scheme-handler/unknown=zen.desktop
 x-scheme-handler/discord=vesktop.desktop
 video/mp4=mpv.desktop
-x-scheme-handler/slack=dev.slick.byoe.desktop
+x-scheme-handler/slack=slack.desktop
 video/matroska=mpv.desktop
 image/png=org.gnome.Loupe.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;app.zen_browser.zen.desktop;
-application/xhtml+xml=app.zen_browser.zen.desktop;
-text/html=app.zen_browser.zen.desktop;
+application/xhtml+xml=app.zen_browser.zen.desktop;zen.desktop;
+text/html=app.zen_browser.zen.desktop;zen.desktop;
 x-scheme-handler/https=zen.desktop;app.zen_browser.zen.desktop;
 x-scheme-handler/mailto=app.zen_browser.zen.desktop;
 application/octet-stream=net.meshlab.MeshLab.desktop;
 x-scheme-handler/chrome=zen.desktop;
-x-scheme-handler/slack=dev.slick.byoe.desktop;
+x-scheme-handler/slack=dev.slick.byoe.desktop;slack.desktop;
