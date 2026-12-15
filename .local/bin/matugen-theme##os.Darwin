@@ -1,7 +1,6 @@
 #!/bin/sh
-# Sets the wallpaper on every display, then runs matugen on it with the
-# dank16term palette that DMS adds on Linux. With no image, it themes from
-# the current wallpaper.
+# Runs matugen on the current wallpaper with the dank16term palette that DMS
+# adds on Linux.
 set -eu
 
 config="$HOME/.config/matugen/config.toml"
@@ -9,32 +8,15 @@ scheme=scheme-tonal-spot
 mode=dark
 
 die() {
-  printf 'setwall: %s\n' "$*" >&2
+  printf 'matugen-theme: %s\n' "$*" >&2
   exit 1
 }
 
-[ $# -le 1 ] || {
-  printf 'usage: setwall [image]\n' >&2
-  exit 2
-}
 command -v matugen >/dev/null || die 'matugen is not installed. Run yadm bootstrap'
 command -v dank16 >/dev/null || die 'dank16 is not installed. Run yadm bootstrap'
 
-if [ $# -eq 1 ]; then
-  case "$1" in
-    /*) image=$1 ;;
-    *) image="$PWD/$1" ;;
-  esac
-  [ -f "$image" ] || die "$1 is not a file"
-  osascript - "$image" >/dev/null <<'EOF'
-on run argv
-  tell application "System Events" to set picture of every desktop to POSIX file (item 1 of argv)
-end run
-EOF
-else
-  image=$(osascript -e 'tell application "System Events" to get picture of current desktop')
-  [ -f "$image" ] || die "the current wallpaper is not an image file: $image"
-fi
+image=$(osascript -e 'tell application "System Events" to get picture of current desktop')
+[ -f "$image" ] || die "the current wallpaper is not an image file: $image"
 
 # The same source color, scheme and mode DMS uses by default.
 set -- image "$image" -m "$mode" -t "$scheme" --source-color-index 0 -c "$config"

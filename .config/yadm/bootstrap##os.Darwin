@@ -110,7 +110,7 @@ step_dank16() {
 
 step_theme() {
   if [ -s "$HOME/.config/ghostty/matugen.ghostty" ]; then already 'matugen has written the app themes'; fi
-  "$HOME/.local/bin/setwall"
+  "$HOME/.local/bin/matugen-theme"
 }
 
 step_go() {

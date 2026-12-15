@@ -98,8 +98,9 @@ The run lists are in the table under Machines. The shared files are:
   file, and `brew_formulae` in `bootstrap##os.Darwin`.
 - macOS has no DMS, so `bootstrap##os.Darwin` builds `dank16` from
   `dank16/main.go` inside a dux-shell checkout, and
-  `~/.local/bin/setwall` (`setwall##os.Darwin`) runs matugen with the
-  `dank16term` palette the matugen templates read.
+  `~/.local/bin/matugen-theme` (`matugen-theme##os.Darwin`) runs matugen
+  on the current wallpaper with the `dank16term` palette the matugen
+  templates read.
 - A distro file sources `bootstrap.common` (and `bootstrap.debian`), may
   override a step such as `step_packages` or `manual_steps`, runs its own
   steps, then ends with `common_steps`. `manual_steps` adds items with
