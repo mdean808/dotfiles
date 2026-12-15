@@ -218,7 +218,7 @@ step_slick() {
 Type=Application
 Name=Slick
 Comment=Slack client mod (BYOE)
-Exec="$_app/slick" %U
+Exec=$_app/slick %U
 Icon=slick
 Terminal=false
 Categories=Network;InstantMessaging;
