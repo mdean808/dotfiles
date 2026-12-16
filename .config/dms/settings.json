@@ -234,7 +234,6 @@
   "desktopWidgetInstances": [],
   "acLockTimeout": 600,
   "acPostLockMonitorTimeout": 60,
-  "acSuspendTimeout": 900,
   "batteryLockTimeout": 900,
   "batterySuspendTimeout": 900,
   "lockBeforeSuspend": true
