@@ -35,28 +35,33 @@ diff shows exactly what changed; do not repeat it.
    `changes.md`). No ticket file: fetch the issue with `get_issue`. Look
    for an open MR with
    `glab mr list --source-branch <branch> --output json`.
-3. **Tests.** Don't run them. Ask with AskUserQuestion: "All green",
-   "Some failing" or "Not run yet".
-4. **Write** to the template below. Drop empty sections, headings included.
-5. **Check** every sentence against a hunk, a results file or the answer
+3. **Rebase.** Rebase the ticket branch with main to ensure everything
+   is up-to-date. If conflicts occur, list what decisions you made.
+   If you are unsure about a decision, ask.
+4. **Tests and flags.** Don't run tests. Ask with AskUserQuestion: "All
+   green", "Some failing" or "Not run yet". In the same call, for each
+   existing flag the diff adds behaviour behind, ask: "Is flag GRO-<n> on
+   in prod for any org?" On yes, stop and report it.
+5. **Write** to the template below. Drop empty sections, headings included.
+6. **Check** every sentence against a hunk, a results file or the answer
    to step 3. Cut what you can't point to. Cut anything from the scratch
    notes that is not for the team: agent assumptions, private details,
    secrets.
-6. **Read it back.** Read the title, summary and each bullet as if saying
+7. **Read it back.** Read the title, summary and each bullet as if saying
    them to a teammate at their desk. Rewrite any sentence you'd run out of
    breath on, any sentence joined with a semicolon, and any run of
    sentences with the same length and shape.
-7. **Save** the description, without the title line, to the ticket's
+8. **Save** the description, without the title line, to the ticket's
    `mr.md` (`mrs/<KEY>-<n>-<slug>.md` in an epic), with the scratch
    frontmatter. Show the title and description with `send_to_user` in a
    fenced `markdown` block (four backticks if it holds a three-backtick
    fence), and above it, when it applies:
    `Uncommitted changes, left out: <files>.`
-8. **Push.** When `git status -sb` shows the branch behind or diverged
+9. **Push.** When `git status -sb` shows the branch behind or diverged
    from its upstream, stop and report it. Otherwise
    `git push -u origin HEAD`. When the push is rejected, report it and
    stop.
-9. **Open.** Pass the description with `--description-file`, stripped of
+10. **Open.** Pass the description with `--description-file`, stripped of
     its frontmatter.
     New MR, plus `--draft` when the user asked for a draft:
 
@@ -73,7 +78,8 @@ diff shows exactly what changed; do not repeat it.
     ```
 
     Report the MR URL.
-10. **Feedback.** When the repo has an `mr-feedback` skill, invoke it with
+
+11. **Feedback.** When the repo has an `mr-feedback` skill, invoke it with
     the MR's iid. Otherwise stop.
 
 ## Template
@@ -94,6 +100,10 @@ diff shows exactly what changed; do not repeat it.
 ## Database
 
 - <migration>
+
+## Lithos
+
+- <endpoint Lithos calls>: <whether what Lithos sends today still works>
 
 ## Testing
 

@@ -77,9 +77,11 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
+**Consumers sub-agent** (only when the repo's CLAUDE files name an outside consumer of its API, like Lithos), spawned alongside the other two: pass it the diff command, commit list and those files' consumer and flag rules. The brief: "Follow the consumer and flag rules. Report each changed endpoint the consumer calls, whether what it sends today still works (quote the consumer's file:line and ref), and every new behaviour gated by a flag that is live. An empty report is a valid result. Under 300 words."
+
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned, and move the Spec sub-agent's spec drift items to a final `## Spec drift` heading: they are updates to the tickets or spec, not defects, and don't count as findings. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned, plus `## Consumers` when that sub-agent ran, and move the Spec sub-agent's spec drift items to a final `## Spec drift` heading: they are updates to the tickets or spec, not defects, and don't count as findings. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
