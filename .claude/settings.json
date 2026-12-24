@@ -3,7 +3,15 @@
     "type": "command",
     "command": "~/.claude/bin/file-suggestion.sh"
   },
+  "cleanupPeriodDays": 90,
+  "syncClaudeAiSkills": false,
+  "env": {
+    "IMPECCABLE_HOOK_DISABLED": "1"
+  },
   "permissions": {
+    "allow": [
+      "mcp__codegraph__*"
+    ],
     "deny": [
       "Workflow",
       "ScheduleWakeup",
@@ -12,12 +20,30 @@
     ],
     "additionalDirectories": [
       "~/.scratch"
-    ],
-    "allow": [
-      "mcp__codegraph__*"
     ]
   },
   "model": "opus",
+  "skillOverrides": {
+    "impeccable:impeccable": "user-invocable-only",
+    "impeccable": "user-invocable-only"
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude-artifacts"
+    }
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/bin/codegraph-prompt-hook.sh"
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true,
     "impeccable@impeccable": true,
@@ -39,45 +65,43 @@
   },
   "modelSettings": {
     "claude-sonnet-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-opus-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
-  "env": {
-    "IMPECCABLE_HOOK_DISABLED": "1"
-  },
-  "skillOverrides": {
-    "impeccable:impeccable": "user-invocable-only",
-    "impeccable": "user-invocable-only"
-  },
-  "syncClaudeAiSkills": false,
-  "deniedMcpServers": [
-    {
-      "serverName": "claude-artifacts"
-    }
-  ],
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "autoDreamEnabled": false,
-  "cleanupPeriodDays": 90,
   "theme": "auto",
   "preferredNotifChannel": "notifications_disabled",
-  "agentPushNotifEnabled": true,
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/bin/codegraph-prompt-hook.sh"
-          }
-        ]
-      }
-    ]
-  }
+  "agentPushNotifEnabled": true
 }
