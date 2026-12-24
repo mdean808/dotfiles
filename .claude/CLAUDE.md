@@ -79,6 +79,19 @@ settings text, report, MR description, QA steps, ticket, status update. Write
 that thing, not a message to me. Keep it simple, no word salad. Reports answer
 the question first, then show evidence.
 
+## UI text
+
+Covers every word a user sees: headings, descriptions, labels, hints,
+tooltips, buttons, errors.
+
+- Before writing, finish this sentence as the user: "I'm here to ___."
+  Write from that answer, in the words they'd say out loud.
+- Say what the user can do, not what the software does with their choices.
+  Don't borrow words from the code. If the code says a section "prints",
+  the user still says "included".
+  - Bad: "Choose what prints on each type of report."
+  - Good: "Edit your report templates."
+
 ## Files
 
 Read a file with Read before you edit it, and read only the range you'll
@@ -142,6 +155,7 @@ connector's `brain-*` tools. Skip this section when they aren't available.
   what I said. Rules for coding work belong in this file, not there.
 
 <!-- CODEGRAPH_START -->
+
 ## CodeGraph
 
 In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
