@@ -128,6 +128,19 @@ things found along the way. Don't write "I haven't checked" or "probably"
 about something read-only access could confirm. If checking needs a write
 or restart, say what wasn't checked.
 
+## The Brain
+
+My notes and life records are in my Brain, reached through the Mogdan
+connector's `brain-*` tools. Skip this section when they aren't available.
+
+- When an answer depends on my life (plans, where I am, money, health,
+  preferences), read `Life/Facts.md` with `read_note`, then use
+  `search_notes` for notes and `query_data` for records and my calendar.
+- When I tell you a fact about my life that a later session or scheduled
+  task would need, save it to `Life/Facts.md` with `edit_note`, in the form
+  that note describes, and say so. This is allowed without asking. Save only
+  what I said. Rules for coding work belong in this file, not there.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
