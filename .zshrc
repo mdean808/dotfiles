@@ -71,6 +71,6 @@ export LG_CONFIG_FILE
 [[ -n $CLAUDECODE ]] || eval "$(zoxide init zsh)"
 
 # zsh
-HISTSIZE=5000
-SAVEHIST=5000
+HISTSIZE=1000000
+SAVEHIST=1000000
 HISTFILE=~/.zsh_history

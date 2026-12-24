@@ -3,7 +3,7 @@
     "type": "command",
     "command": "~/.claude/bin/file-suggestion.sh"
   },
-  "cleanupPeriodDays": 90,
+  "cleanupPeriodDays": 190,
   "syncClaudeAiSkills": false,
   "env": {
     "IMPECCABLE_HOOK_DISABLED": "1"
