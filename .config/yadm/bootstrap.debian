@@ -17,7 +17,7 @@ apt_install() {
 step_packages() {
   apt_install \
     zsh git curl wget ca-certificates openssh-client build-essential python3 python3-pil \
-    tmux lazygit zoxide ripgrep fd-find htop fontconfig unzip jq keyd ghostty \
+    tmux lazygit zoxide ripgrep fd-find htop fontconfig unzip jq sqlite3 keyd ghostty \
     fonts-noto-core fonts-noto-color-emoji fonts-noto-cjk libopengl0 \
     gnome-shell-extensions flatpak snapd obs-studio
 }

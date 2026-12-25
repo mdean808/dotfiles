@@ -7,7 +7,7 @@ dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 step_packages() {
   apt_install \
     zsh git curl wget ca-certificates openssh-client build-essential python3 \
-    tmux lazygit zoxide ripgrep fd-find htop unzip jq locales
+    tmux lazygit zoxide ripgrep fd-find htop unzip jq sqlite3 locales
 }
 
 step_sparse() {
