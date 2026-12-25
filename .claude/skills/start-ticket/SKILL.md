@@ -190,7 +190,8 @@ sentences and carry on.
 
 Confirm `.scratch` is listed in
 `$(git rev-parse --git-common-dir)/info/exclude` and add it if missing. The
-layout follows the global `docs/agents/scratch-workflow.md` file.
+layout is the repo's own when it documents one, otherwise the global
+`~/.claude/docs/agents/scratch-workflow.md`.
 
 **A ticket in an epic** (step 3 matched an `issues/` file) keeps its files in
 the epic's directory, and its `issues/` file is its ticket file. Write no
@@ -260,15 +261,14 @@ Reply with the brief from the top of this skill and end your turn.
 When the user answers yes, invoke `grilling` with the ticket key and the ticket file's path.
 
 When the user confirms a shared understanding, write the session's output as
-the global `docs/agents/scratch-workflow.md` file lays out. Never write a spec.
+the layout from step 6 says. Never write a spec.
 
 - **Decisions**: `decisions.md` beside `ticket.md`, or
   `decisions/<KEY>-<n>-<slug>.md` in an epic. Record each settled decision
   with its reason, the constraints the code must keep, and the test list.
   Quote the user only where they typed something other than a plain yes.
   Nothing else. Facts found during grilling go in the plan slice that needs
-  them, or under `## Findings` in the ticket file, as `scratch-workflow.md`
-  says.
+  them, or under `## Findings` in the ticket file, as that layout says.
 - **Plan**: `plan.md`, or `plans/<KEY>-<n>-<slug>.md` in an epic. Write thin
   vertical slices with blocking edges, and only when the work needs more than
   one slice. Offer `/to-tickets` instead if the user wants tracker

@@ -1,13 +1,16 @@
 # Where tickets, decisions and plans go
 
-It depends on whose repo it is.
+Follow the repo's own instructions first: its `CLAUDE.local.md` or `CLAUDE.md`,
+and any tracker or ticket doc they point to. Use the rest of this file for
+whatever they leave out.
 
-- **Personal**: I'm the only human author and nothing points to work.
-  Usually on GitHub.
-- **Work**: anything else, including when you can't tell. Usually on GitLab.
+Whose repo is it? `git shortlog -sne HEAD` and `git remote get-url origin`
+settle it.
 
-`git shortlog -sne HEAD` and `git remote get-url origin` settle it. This rule
-wins over a `CLAUDE.local.md`, tracker doc or skill that says otherwise.
+- **Personal**: only I contribute and it isn't for work, private or public.
+  Agents may write to its issue tracker.
+- **Work**: it's for my job, or other people contribute. Also when you can't
+  tell. The issue tracker is read-only.
 
 ## Personal repos
 
@@ -24,9 +27,8 @@ GitHub Issues is the only record. A local copy drifts from it.
 
 ## Work repos
 
-- The tracker is read-only. Never create, edit, move, comment on or label an
-  issue unless I say so. `/start-ticket` may assign a ticket to me and move it
-  to In Progress.
-- Tickets, decisions, plans and change notes are files in `.scratch/`. Read
-  `~/.claude/docs/agents/scratch-workflow.md` before you start, plan,
-  implement, commit or review a ticket. It has the layout and formats.
+- Never create, edit, move, comment on or label an issue unless I say so.
+  `/start-ticket` may assign a ticket to me and move it to In Progress.
+- Tickets, decisions, plans and change notes are files in `.scratch/`. Before
+  you start, plan, implement, commit or review a ticket, read the repo's own
+  layout, or `~/.claude/docs/agents/scratch-workflow.md` when it has none.

@@ -23,8 +23,9 @@ diff shows exactly what changed; do not repeat it.
 ## Steps
 
 1. **Ticket.** Take the key from the branch name, or ask.
-   Find the ticket's files as the global `docs/agents/scratch-workflow.md` file
-   says: a directory from
+   Find the ticket's files where the repo's own `CLAUDE.local.md` or ticket
+   doc says. When it doesn't say, use the global layout in
+   `~/.claude/docs/agents/scratch-workflow.md`: a directory from
    `find .scratch -maxdepth 1 -type d -iname '<key>-<n>-*'`, else an epic's
    `issues/` file from
    `grep -rliE '^(issue|linear): *<key>-<n> *$' .scratch/*/issues/`.
