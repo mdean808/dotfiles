@@ -13,9 +13,11 @@
 !rules/**
 !bin/**
 !docs/**
+!evals/**
 
 settings.local.json
 .credentials.json
 plugins/**
 skills/.trash/
 skills/synced/
+evals/**/__pycache__/

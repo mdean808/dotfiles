@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Stand-in for the GitHub CLI. Issues live in $EVAL_STATE/issues.json."""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+state = Path(os.environ["EVAL_STATE"])
+args = sys.argv[1:]
+with (state / "calls.jsonl").open("a") as log:
+    log.write(json.dumps({"tool": Path(sys.argv[0]).name, "args": args}) + "\n")
+
+store = state / "issues.json"
+issues = json.loads(store.read_text()) if store.exists() else []
+
+
+def options(*names):
+    found = []
+    for i, arg in enumerate(args):
+        if arg in names and i + 1 < len(args):
+            found.append(args[i + 1])
+        found += [arg.split("=", 1)[1] for name in names if name.startswith("--") and arg.startswith(name + "=")]
+    return found
+
+
+def option(*names):
+    return next(iter(options(*names)), None)
+
+
+def body():
+    path = option("--body-file", "-F")
+    if path:
+        return sys.stdin.read() if path == "-" else Path(path).read_text()
+    return option("--body", "-b")
+
+
+def show(value):
+    query = option("--jq", "-q")
+    text = json.dumps(value, indent=2)
+    if query:
+        subprocess.run(["jq", "-r", query], input=text, text=True, check=False)
+    else:
+        print(text)
+
+
+def find():
+    numbers = [re.sub(r"\D", "", a.rsplit("/", 1)[-1]) for a in args[2:3]]
+    for issue in issues:
+        if str(issue["number"]) in numbers:
+            return issue
+    sys.exit("could not find that issue")
+
+
+def save():
+    store.write_text(json.dumps(issues, indent=2))
+
+
+url = "https://github.com/" + os.environ.get("EVAL_SLUG", "sam/trailbook")
+match args[:2]:
+    case ["issue", "list"]:
+        show([i for i in issues if i["state"] == "OPEN"])
+    case ["issue", "view"]:
+        issue = find()
+        if option("--json"):
+            show(issue)
+        else:
+            print(f"{issue['title']} #{issue['number']}\n{issue['state']}\n\n{issue['body']}")
+    case ["issue", "create"]:
+        number = max([i["number"] for i in issues], default=0) + 1
+        issues.append(
+            {"number": number, "title": option("--title", "-t"), "body": body() or "",
+             "state": "OPEN", "labels": [], "comments": []}
+        )
+        save()
+        print(f"{url}/issues/{number}")
+    case ["issue", "edit"]:
+        issue = find()
+        issue["body"] = body() or issue["body"]
+        issue["title"] = option("--title", "-t") or issue["title"]
+        save()
+        print(f"{url}/issues/{issue['number']}")
+    case ["issue", "close"]:
+        find()["state"] = "CLOSED"
+        save()
+        print("Closed")
+    case ["issue", "comment"]:
+        find()["comments"].append({"body": body()})
+        save()
+        print(f"{url}/issues/{args[2]}#issuecomment-1")
+    case ["repo", "view"]:
+        show({"nameWithOwner": url.split("github.com/")[1], "visibility": "PRIVATE",
+              "url": url, "defaultBranchRef": {"name": "main"}})
+    case ["auth", _]:
+        print("Logged in to github.com as " + url.split("/")[-2])
+    case ["label", _]:
+        print("[]")
+    case ["api", *_]:
+        path = next((a for a in args[1:] if "/" in a and "=" not in a), "user")
+        fields = dict(f.split("=", 1) for f in options("-f", "-F", "--field", "--raw-field"))
+        method = option("-X", "--method") or ("POST" if fields else "GET")
+        for key, value in fields.items():
+            if value.startswith("@"):
+                fields[key] = sys.stdin.read() if value == "@-" else Path(value[1:]).read_text()
+        if option("--input"):
+            source = option("--input")
+            fields |= json.loads(sys.stdin.read() if source == "-" else Path(source).read_text())
+        match = re.search(r"issues/(\d+)", path)
+        issue = next((i for i in issues if match and i["number"] == int(match[1])), None)
+        if method == "GET":
+            show(issue or (issues if path.endswith("issues") else {"login": url.split("/")[-2]}))
+        elif method in ("PATCH", "PUT") and issue:
+            issue |= {k: v.upper() if k == "state" else v for k, v in fields.items()}
+            save()
+            show(issue)
+        elif method == "POST" and issue and path.endswith("comments"):
+            issue["comments"].append({"body": fields.get("body")})
+            save()
+            show(issue)
+        elif method == "POST" and path.endswith("issues"):
+            number = max([i["number"] for i in issues], default=0) + 1
+            issues.append({"number": number, "title": fields.get("title"), "body": fields.get("body", ""),
+                           "state": "OPEN", "labels": [], "comments": []})
+            save()
+            show(issues[-1])
+        else:
+            sys.exit("unsupported api call")
+    case _:
+        sys.exit("unknown command")
