@@ -7,6 +7,7 @@ setopt APPEND_HISTORY
 ZSH_THEME="robbyrussell"
 plugins=(git)
 source $ZSH/oh-my-zsh.sh
+[[ -n $CLAUDECODE ]] && setopt NO_NOMATCH
 
 # Default editor
 export EDITOR=nvim
