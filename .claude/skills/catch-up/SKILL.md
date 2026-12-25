@@ -33,8 +33,8 @@ task-started resources and settling on Drop. Never merge a PR/MR, and never
 close or comment on someone else's.
 
 In a work repo, find the ticket's scratch files as the global
-`scratch-workflow.md` rule says. If there are none, put the changes in your
-reply instead of creating any.
+`docs/agents/scratch-workflow.md` file says. If there are none, put the
+changes in your reply instead of creating any.
 
 ## 2. Check if the work is still needed
 

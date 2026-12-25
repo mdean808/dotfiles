@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Edit text to remove AI patterns and add human voice.
 
-UI strings (labels, hints, placeholders, errors, tooltips, empty states, settings descriptions, button text) follow the ux-copy skill instead of these rules.
+UI strings (labels, hints, placeholders, errors, tooltips, empty states, settings descriptions, button text) follow the copy skill instead of these rules.
 
 ## Process
 

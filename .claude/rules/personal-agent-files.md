@@ -1,9 +1,10 @@
 # Personal agent files in a shared repo
 
-Applies to every repo on this machine. Skills that generate durable markdown
-(domain models, ADRs, glossaries, research notes, specs, tickets, triage briefs,
-change notes, scratch work) must write it to a personal path, not a conventional
-one.
+Skills that generate durable markdown (domain models, ADRs, glossaries,
+research notes, specs, tickets, triage briefs, change notes, scratch work) must
+write it to a personal path, not a conventional one. In a personal repo,
+tickets, decisions and plans go in GitHub Issues instead, as
+`scratch-workflow.md` says.
 
 ## Where personal files go
 
@@ -32,7 +33,13 @@ committed `CLAUDE.md` silently replaced a personal one.
 
 ## Setting up a repo
 
-Add these lines to the repo's `.git/info/exclude`:
+On a machine where `yadm config --get-all local.class` includes `work`, run
+`scratch-sync link` in the repo root. It moves the three personal paths into
+`~/.scratch/repos/<repo>/`, a private git repo synced by yadm's push and pull
+hooks, symlinks them back, and adds these lines to `.git/info/exclude`.
+
+On any other machine, don't run `scratch-sync` or link anything into
+`~/.scratch/repos/`. Add the lines yourself:
 
 ```
 CLAUDE.local.md
@@ -40,10 +47,6 @@ CLAUDE.local.md
 .scratch
 .claude/settings.local.json
 ```
-
-On this machine the personal paths are plain directories and are not synced.
-Don't run `scratch-sync` or link them into `~/.scratch/repos/`; that is for
-work machines only.
 
 The entries have no trailing slash so they also match a symlink, which git
 sees as a file. Never add them to the repo's `.gitignore` or the global

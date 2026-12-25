@@ -1,20 +1,27 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Write a handoff the user can copy into another agent's session. Use when the user asks for a handoff.
 argument-hint: What will the next session be used for?
-disable-model-invocation: true
 ---
 
 # handoff
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work.
-Save to a `handoffs` folder in the `scratch` directory of the project.
+Reply with the handoff in one fenced code block, so the user can copy it from
+the chat into a new session. Don't write it to a file unless the user asks for
+one. Fence it with four backticks, so code blocks inside it survive.
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+The next agent starts with none of this conversation. Give it:
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs).
-Reference them by path or URL instead.
+- The goal, and the repo's path.
+- What is done, with commits or issues to check it against, and whether it is
+  pushed and live.
+- What is left, in order, and where to start.
+- Decisions the user made that the code doesn't show.
+- Which skills to use, if any.
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+Link to issues, commits and docs instead of repeating them. Mark what the user
+decided as theirs and everything else as your suggestion, so the next agent
+doesn't treat your advice as a rule. Leave out keys, passwords and personal
+details.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+If the user says what the next session is for, cover only that.

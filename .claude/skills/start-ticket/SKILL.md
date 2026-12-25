@@ -190,7 +190,7 @@ sentences and carry on.
 
 Confirm `.scratch` is listed in
 `$(git rev-parse --git-common-dir)/info/exclude` and add it if missing. The
-layout follows the global `scratch-workflow.md` rule.
+layout follows the global `docs/agents/scratch-workflow.md` file.
 
 **A ticket in an epic** (step 3 matched an `issues/` file) keeps its files in
 the epic's directory, and its `issues/` file is its ticket file. Write no
@@ -260,7 +260,7 @@ Reply with the brief from the top of this skill and end your turn.
 When the user answers yes, invoke `grilling` with the ticket key and the ticket file's path.
 
 When the user confirms a shared understanding, write the session's output as
-the global `scratch-workflow.md` rule lays out. Never write a spec.
+the global `docs/agents/scratch-workflow.md` file lays out. Never write a spec.
 
 - **Decisions**: `decisions.md` beside `ticket.md`, or
   `decisions/<KEY>-<n>-<slug>.md` in an epic. Record each settled decision
