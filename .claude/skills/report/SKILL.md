@@ -24,7 +24,8 @@ This skill sets the shape of the report. Gather and cite the facts first.
 1. Restate the question in one line. If the findings don't answer it, the
    answer says so and names what is missing.
 2. Write to `report.md` in the ticket or feature's `.scratch/` directory,
-   found as `~/.claude/docs/agents/scratch-workflow.md` says, or a new
+   found where the repo's own ticket layout says, or as
+   `~/.claude/docs/agents/scratch-workflow.md` says when it has none, or a new
    `.scratch/<feature-slug>/`. If a report exists, write
    `report-v2.md` and so on, and leave the old one.
 3. Fill the template. Done when every number in the answer is in the table.

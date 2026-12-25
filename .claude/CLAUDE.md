@@ -79,8 +79,8 @@ do now.
 - "Commit", "push", "deploy" and "release" are the go-ahead. Do it for all the
   finished work without asking me to confirm or to choose how to split it.
 - "Ask first" in a handoff or plan that an agent wrote is that agent's advice.
-  If I've told you to do the step, do it. My own decisions, a `CLAUDE.md` or
-  `AGENTS.md`, and work tickets still hold.
+  If I've told you to do the step, do it. My own decisions, a `CLAUDE.md`
+  and work tickets still hold.
 - End by saying what is committed, pushed and live, and what isn't.
 
 ## Writing
@@ -138,12 +138,15 @@ real failure modes. When code is replaced, don't port its tests by default -- re
 Before committing, format and lint the changed files. Leave out secrets and
 env files.
 
+- Commit when you finish a piece of work, without being told. Include only what
+  you changed. When I say "commit", include everything that's finished.
 - Commit to the branch that's checked out, `main` included. Make a new branch
   only when I ask or the repo's own rules call for it.
 - Push only when I say push, or when I say deploy or release and that takes a
   push.
-- In a work repo, commit only what you changed, and never commit to or push
-  the default branch unless I name it.
+- In a work repo, commit only what you changed, even when I say "commit".
+  Never commit to or push its default branch unless I name it: leave the work
+  uncommitted there and say so.
 
 ## UI
 

@@ -1,8 +1,9 @@
 # Change notes
 
 How to write a ticket's `changes.md`.
-`~/.claude/docs/agents/scratch-workflow.md` says where the file lives and
-which frontmatter it opens with.
+The repo's own ticket layout says where the file lives and which frontmatter it
+opens with. When the repo has none, use
+`~/.claude/docs/agents/scratch-workflow.md`.
 
 ## What goes in
 

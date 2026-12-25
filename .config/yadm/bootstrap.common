@@ -140,6 +140,13 @@ step_codegraph() {
   bash -c '. "$HOME/.nvm/nvm.sh" && npm install -g @colbymchenry/codegraph'
 }
 
+step_codegraph_mcp() {
+  _claude=$(command -v claude || printf '%s' "$HOME/.local/bin/claude")
+  if "$_claude" mcp get codegraph >/dev/null 2>&1; then already 'Claude Code has the CodeGraph server'; fi
+  "$_claude" mcp add-json --scope user codegraph \
+    '{"type":"stdio","command":"codegraph","args":["serve","--mcp"],"alwaysLoad":true}'
+}
+
 step_uv() {
   if have uv || [ -x "$HOME/.local/bin/uv" ]; then already 'uv is installed'; fi
   curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
@@ -369,6 +376,7 @@ common_steps() {
   run smug 'install smug for tmux sessions' go
   run pnpm 'install pnpm'
   run claude 'install Claude Code'
+  run codegraph_mcp 'connect CodeGraph to Claude Code' codegraph claude
   linux_only desktop_only keyd 'install the keyd config and enable keyd'
   linux_only run hid_apple 'make keyboards with an Apple USB ID send F1-F12 first'
   linux_only run docker_service 'start docker and add you to the docker group' docker packages

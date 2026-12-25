@@ -18,8 +18,9 @@ Decide this before changing anything:
   usually GitHub.
 - **Tracker:** the "Issue tracker" table in `CLAUDE.local.md`.
 
-**Personal** means the user is the only human author and nothing else points
-to work. Anything else, including unclear signals, is **work**.
+**Personal** means only the user contributes and it isn't for work, private or
+public. Anything else, including unclear signals, is **work**. A repo whose own
+instructions say the tracker is read-only keeps it read-only either way.
 
 | | Work | Personal |
 | --- | --- | --- |
@@ -32,9 +33,10 @@ A "catch up" request authorizes only what this table allows, plus cleaning up
 task-started resources and settling on Drop. Never merge a PR/MR, and never
 close or comment on someone else's.
 
-In a work repo, find the ticket's scratch files as the global
-`docs/agents/scratch-workflow.md` file says. If there are none, put the
-changes in your reply instead of creating any.
+In a work repo, find the ticket's scratch files where the repo's own
+`CLAUDE.local.md` or ticket doc says, or as
+`~/.claude/docs/agents/scratch-workflow.md` says when it doesn't. If there are
+none, put the changes in your reply instead of creating any.
 
 ## 2. Check if the work is still needed
 

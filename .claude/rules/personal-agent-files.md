@@ -4,7 +4,7 @@ Skills that generate durable markdown (domain models, ADRs, glossaries,
 research notes, specs, tickets, triage briefs, change notes, scratch work) must
 write it to a personal path, not a conventional one. In a personal repo,
 tickets, decisions and plans go in GitHub Issues instead, as
-`scratch-workflow.md` says.
+`scratch-workflow.md` says. A repo's own instructions win over this file.
 
 ## Where personal files go
 

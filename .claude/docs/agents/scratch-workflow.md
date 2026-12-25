@@ -1,7 +1,8 @@
 # Ticket files in a work repo
 
-How tickets, decisions and plans are kept in `.scratch/`. This applies to work
-repos only: `~/.claude/rules/scratch-workflow.md` says which those are.
+How tickets, decisions and plans are kept in `.scratch/`, in a work repo that
+doesn't define its own layout. `~/.claude/rules/scratch-workflow.md` says which
+repos are work.
 
 The repo's `CLAUDE.local.md` names the tracker, its `<KEY>` and any legacy key
 in an "Issue tracker" table. Where a skill says to write to the tracker, write

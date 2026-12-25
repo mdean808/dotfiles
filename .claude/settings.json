@@ -30,6 +30,21 @@
   "deniedMcpServers": [
     {
       "serverName": "claude-artifacts"
+    },
+    {
+      "serverName": "claude.ai Notion"
+    },
+    {
+      "serverName": "claude.ai Strava"
+    },
+    {
+      "serverName": "claude.ai PostHog"
+    },
+    {
+      "serverName": "claude.ai Claude Docs"
+    },
+    {
+      "serverName": "claude.ai Google Calendar"
     }
   ],
   "hooks": {
@@ -46,20 +61,13 @@
   },
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true,
-    "impeccable@impeccable": true,
-    "hill-climb@hill-climb": true
+    "impeccable@impeccable": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
       "source": {
         "source": "github",
         "repo": "pbakaus/impeccable"
-      }
-    },
-    "hill-climb": {
-      "source": {
-        "source": "github",
-        "repo": "Bil0000/Hill-Climb"
       }
     }
   },
@@ -110,12 +118,5 @@
   "autoDreamEnabled": false,
   "theme": "auto",
   "preferredNotifChannel": "notifications_disabled",
-  "agentPushNotifEnabled": true,
-  "pluginConfigs": {
-    "cc-plugin-agents-md@builtin": {
-      "options": {
-        "instructionFiles": "claude-md-and-agents-md"
-      }
-    }
-  }
+  "agentPushNotifEnabled": true
 }

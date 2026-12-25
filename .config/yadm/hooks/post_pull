@@ -32,7 +32,17 @@ step_theme() {
   "$HOME/.local/bin/matugen-theme"
 }
 
+step_claude_rules() {
+  _removed=0
+  for _rule in "$HOME"/.claude/rules/*; do
+    if [ -L "$_rule" ] && [ ! -e "$_rule" ]; then rm "$_rule"; _removed=$((_removed + 1)); fi
+  done
+  if [ "$_removed" -eq 0 ]; then already 'no broken links'; fi
+  note "$_removed removed"
+}
+
 title 'yadm post-pull'
+run claude_rules 'remove links to agent rules that no longer exist'
 linux_only desktop_only keyd_sync 'copy the keyd config to /etc/keyd if it changed'
 linux_only desktop_only keybindings 'apply GNOME keybindings'
 linux_only desktop_only workspaces 'pin apps to GNOME workspaces'
