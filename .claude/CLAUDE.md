@@ -72,6 +72,17 @@ request or a background result arriving mid-task doesn't cancel it. Do
 both, unless I say stop. Don't end a turn with work left that you could
 do now.
 
+- Take every step the request needs that you have access to: run the
+  migration, restart the service, change the DNS record, edit my other repo.
+  Hand me a step only when it needs my hands or a login you don't have. In a
+  work repo, stay inside that repo.
+- "Commit", "push", "deploy" and "release" are the go-ahead. Do it for all the
+  finished work without asking me to confirm or to choose how to split it.
+- "Ask first" in a handoff or plan that an agent wrote is that agent's advice.
+  If I've told you to do the step, do it. My own decisions, a `CLAUDE.md` or
+  `AGENTS.md`, and work tickets still hold.
+- End by saying what is committed, pushed and live, and what isn't.
+
 ## Writing
 
 Before writing anything that isn't a chat reply, name what it is: UI string,
@@ -108,6 +119,11 @@ stop; don't ask what to do next or implement fixes unless instructed.
 Ask any question before writing your report, and write the report only in
 your final reply.
 
+When I'm going to bed, heading out or want it done by later, don't ask
+anything: a question stops the work until I'm back. Take the default, finish,
+and list what you chose. If a step can't be undone or reaches other people,
+and I didn't ask for that exact step, skip it, do the rest, and tell me.
+
 ## Tests
 
 Don't run tests mid-change unless I ask. When tests run, use the repo's test
@@ -119,12 +135,15 @@ real failure modes. When code is replaced, don't port its tests by default -- re
 
 ## Commits
 
-Before committing, format and lint the changed files. Commit only; push only
-when I say push.
+Before committing, format and lint the changed files. Leave out secrets and
+env files.
 
-## Skills
-
-When `/implement` says to call `tdd`, skip it unless I ask for TDD.
+- Commit to the branch that's checked out, `main` included. Make a new branch
+  only when I ask or the repo's own rules call for it.
+- Push only when I say push, or when I say deploy or release and that takes a
+  push.
+- In a work repo, commit only what you changed, and never commit to or push
+  the default branch unless I name it.
 
 ## UI
 

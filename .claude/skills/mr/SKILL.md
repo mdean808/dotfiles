@@ -23,7 +23,7 @@ diff shows exactly what changed; do not repeat it.
 ## Steps
 
 1. **Ticket.** Take the key from the branch name, or ask.
-   Find the ticket's files as the global `scratch-workflow.md` rule
+   Find the ticket's files as the global `docs/agents/scratch-workflow.md` file
    says: a directory from
    `find .scratch -maxdepth 1 -type d -iname '<key>-<n>-*'`, else an epic's
    `issues/` file from

@@ -10,8 +10,7 @@ allowed-tools:
 # /report
 
 Write findings as a report that answers the question and nothing else.
-`mattpocock-skills:research` gathers and cites the facts. This skill sets the
-shape of the report written from them.
+This skill sets the shape of the report. Gather and cite the facts first.
 
 ## Rules
 
@@ -25,7 +24,7 @@ shape of the report written from them.
 1. Restate the question in one line. If the findings don't answer it, the
    answer says so and names what is missing.
 2. Write to `report.md` in the ticket or feature's `.scratch/` directory,
-   found as `~/.claude/rules/scratch-workflow.md` says, or a new
+   found as `~/.claude/docs/agents/scratch-workflow.md` says, or a new
    `.scratch/<feature-slug>/`. If a report exists, write
    `report-v2.md` and so on, and leave the old one.
 3. Fill the template. Done when every number in the answer is in the table.
