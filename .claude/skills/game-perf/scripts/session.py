@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 HOME = Path.home()
-STATE = Path(os.environ.get("GAME_PERF_STATE", HOME / ".local/state/game-perf"))
+STATE = HOME / ".local/state/game-perf"
 INTEREST = re.compile(r"^(DXVK|VKD3D|PROTON|__GL|DISABLE_VK|MANGOHUD|SteamAppId|VK_)")
 COMPILER = re.compile(r"^(dxvk-sh|vkd3d|\[vk|fossilize)")
 HELPERS = re.compile(r"^(steam|reaper|pv-|srt-|python3?|explorer|services|winedevice|plugplay|svchost|rpcss|xalia|tabtip|wineserver|CrashMailer|mangohud|sh$|bash)", re.I)

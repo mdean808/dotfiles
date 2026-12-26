@@ -1,6 +1,6 @@
 ---
 name: mr
-description: Open a GitLab MR for the current branch: write its description, push, create the MR, then triage its review feedback. Use when the user asks for an MR, merge request or PR, or for an MR description.
+description: Open a GitLab MR for the current branch: write its description, push, create the MR, then triage its review feedback. GitLab repos only. Use when the user asks for an MR or merge request, or for an MR description.
 ---
 
 # mr
@@ -36,8 +36,9 @@ diff shows exactly what changed; do not repeat it.
    `changes.md`). No ticket file: fetch the issue with `get_issue`. Look
    for an open MR with
    `glab mr list --source-branch <branch> --output json`.
-3. **Rebase.** Rebase the ticket branch with main to ensure everything
-   is up-to-date. If conflicts occur, list what decisions you made.
+3. **Rebase.** Only when the branch has no upstream yet: rebase it onto
+   main. Once it has been pushed, leave it, because a rebase would need a
+   force-push. Say how far behind main it is instead. If conflicts occur, list what decisions you made.
    If you are unsure about a decision, ask.
 4. **Tests and flags.** Don't run tests. Ask with AskUserQuestion: "All
    green", "Some failing" or "Not run yet". In the same call, for each
@@ -45,7 +46,7 @@ diff shows exactly what changed; do not repeat it.
    in prod for any org?" On yes, stop and report it.
 5. **Write** to the template below. Drop empty sections, headings included.
 6. **Check** every sentence against a hunk, a results file or the answer
-   to step 3. Cut what you can't point to. Cut anything from the scratch
+   to step 4. Cut what you can't point to. Cut anything from the scratch
    notes that is not for the team: agent assumptions, private details,
    secrets.
 7. **Read it back.** Read the title, summary and each bullet as if saying
@@ -190,17 +191,17 @@ change column, to one decimal place.
 one sentence only if it backfills data, can't be reversed, or must deploy
 in a set order.
 
-**Testing.** Which kinds of test cover it, then the step 3 answer: "All
+**Testing.** Which kinds of test cover it, then the step 4 answer: "All
 tests pass.", "<n> tests fail: <which>.", or nothing. Never list files.
 
 ```markdown
 Covered by Django API tests and Cypress component tests. All tests pass.
 ```
 
-**Checklist.** Tick the Cypress line only when the step 3 answer is "All
+**Checklist.** Tick the Cypress line only when the step 4 answer is "All
 green"; otherwise leave it `[ ]`.
 
 **Writing.** Wrap at 80 characters. Write a flag as "flag GRO-77". Use the
-terms in `.local/CONTEXT.md`. Never write: implementation history,
+terms in `GLOSSARY.md`, or `.local/GLOSSARY.md`. Never write: implementation history,
 decisions made while building, copy changes, what stayed the same, or file
 walkthroughs.

@@ -3,7 +3,6 @@ source $HOME/.zsh/zsh-defer/zsh-defer.plugin.zsh
 
 # oh-my-zsh
 export ZSH="$HOME/.oh-my-zsh"
-setopt APPEND_HISTORY
 ZSH_THEME="robbyrussell"
 plugins=(git)
 source $ZSH/oh-my-zsh.sh

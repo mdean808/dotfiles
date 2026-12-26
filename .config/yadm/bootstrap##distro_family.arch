@@ -376,13 +376,8 @@ step_sshd() {
   fi
 }
 
-manual_steps() {
-  if is_class personal || is_class work; then return 0; fi
-  todo 'Set the machine class for git identity: yadm config --add local.class personal && yadm alt'
-}
-
 run sparse 'drop Debian-only, GNOME-only and class-specific files from the yadm checkout'
-run git_filters 'set the yadm clean filter for the Spicetify config'
+run git_filters 'set the yadm filters for the Spicetify, Heroic and DMS configs'
 run packages 'upgrade the system and install pacman packages'
 personal_only multilib 'enable the multilib repo for Steam' packages
 personal_only steam 'install Steam and MangoHud' multilib

@@ -69,7 +69,7 @@ Write the brief for fast reading:
 - For a story or task, replace Conditions, Steps to reproduce, Expected and
   Actual with **User story** (the "As a ... I want ... so that ..." line, if
   any) and **Today** (how things work now).
-- Use the terms in `CONTEXT.md` at the repo root when it exists.
+- Use the terms in `GLOSSARY.md`, or `.local/GLOSSARY.md`, when it exists.
 - A flagged ticket (In Review, Done, Canceled, Duplicate, or assigned to
   someone else before step 5) leads the setup sentences with that fact.
 

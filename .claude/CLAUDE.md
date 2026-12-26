@@ -46,10 +46,22 @@ JSDoc definitions you must provide them as requested for documentation.
 
 When in doubt: delete the comment.
 
+## Slop
+
+- Never turn a failure into 0, [], null or "ok". Throw, or return an error the
+  caller shows.
+- An empty response isn't proof that nothing exists. Check it before deleting
+  or overwriting data.
+- Search for an existing helper or component before writing one.
+- When you replace something, delete the old version in the same commit: files,
+  dependencies, settings, docs and tests.
+- Don't add an option, env var or fallback unless something uses it today.
+- Existing code isn't proof that a pattern is good.
+
 ## Subagents
 
 - Spawn a subagent only when a search would pull many files into context
-  and only the conclusion matters.
+  and only the conclusion matters, or when a skill you are running says to.
 - Ask subagents to report conclusions with file paths and line numbers,
   not file contents.
 
@@ -116,8 +128,8 @@ default. Otherwise do what I asked, take the default, and say what you chose
 in your reply. If I asked for information, report, or analysis, give it and
 stop; don't ask what to do next or implement fixes unless instructed.
 
-Ask any question before writing your report, and write the report only in
-your final reply.
+Ask any question before writing your report, and don't write up findings
+until your final reply.
 
 When I'm going to bed, heading out or want it done by later, don't ask
 anything: a question stops the work until I'm back. Take the default, finish,
@@ -179,11 +191,6 @@ connector's `brain-*` tools. Skip this section when they aren't available.
 <!-- CODEGRAPH_START -->
 
 ## CodeGraph
-
-In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
-
-- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
-- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->

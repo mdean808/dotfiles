@@ -8,9 +8,9 @@ done
 for _path in .config/dms/plugins .config/dms/themes .config/dms/plugin_settings.json; do
   [ -e "$HOME/$_path" ] || continue
   git add -- "$HOME/$_path" $_cloned || exit 1
-  if git diff --cached -U0 -- "$HOME/$_path" | grep -iqE '^\+.*(api_?key|token|secret|password)'; then
-    printf 'yadm pre_commit: %s may hold a secret. Check it and commit again.\n' "$_path" >&2
-    git reset --quiet -- "$HOME/$_path"
-    exit 1
-  fi
 done
+
+if git diff --cached -U0 | grep -iqE "^\+.*(api_?key|token|secret|passw(or)?d)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[a-z0-9_/+.-]{16,}"; then
+  printf 'yadm pre_commit: a staged line may hold a secret. Check yadm diff --cached and commit again.\n' >&2
+  exit 1
+fi

@@ -13,9 +13,9 @@ import time
 from pathlib import Path
 
 HOME = Path.home()
-STEAM = Path(os.environ.get("GAME_PERF_STEAM", HOME / ".local/share/Steam"))
-HEROIC = Path(os.environ.get("GAME_PERF_HEROIC", HOME / ".config/heroic"))
-STATE = Path(os.environ.get("GAME_PERF_STATE", HOME / ".local/state/game-perf"))
+STEAM = HOME / ".local/share/Steam"
+HEROIC = HOME / ".config/heroic"
+STATE = HOME / ".local/state/game-perf"
 CACHE_PREFIX = "__GL_SHADER_DISK_CACHE_"
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|([{}])|//[^\n]*')
@@ -174,14 +174,10 @@ def running_games():
 
 
 def steam_pids():
-    if "GAME_PERF_STEAM" in os.environ:
-        return []
     return [pid for pid, comm, _ in procs() if comm == "steam"]
 
 
 def heroic_pids():
-    if "GAME_PERF_HEROIC" in os.environ:
-        return []
     return [pid for pid, comm, args in procs() if comm.lower() == "heroic" or (args and args[0].endswith("/heroic"))]
 
 
@@ -201,10 +197,9 @@ class Closed:
         self.pids = steam_pids if app == "steam" else heroic_pids
 
     def __enter__(self):
-        if "GAME_PERF_STATE" not in os.environ:
-            games = running_games()
-            if games:
-                die(f"a game or Wine program is running: {', '.join(sorted(set(games)))}. Wait for it to quit.", 3)
+        games = running_games()
+        if games:
+            die(f"a game or Wine program is running: {', '.join(sorted(set(games)))}. Wait for it to quit.", 3)
         self.was_open = bool(self.pids())
         if not self.was_open:
             return

@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
 import glob
 import os
-import re
 import struct
 from pathlib import Path
 
+from gamectl import libraries
+
 HOME = Path.home()
-
-
-def steam_libraries():
-    f = HOME / ".local/share/Steam/steamapps/libraryfolders.vdf"
-    return re.findall(r'"path"\s+"([^"]+)"', f.read_text()) if f.exists() else []
 
 
 def entries(toc):
@@ -36,10 +32,10 @@ def audit(toc):
 
 
 def main():
-    roots = [f"{d}/steamapps/shadercache/{a}/nvidiav1" for d in steam_libraries() for a in ("*",)]
+    roots = [f"{d}/steamapps/shadercache/*/nvidiav1" for d in libraries()]
     roots += [str(HOME / ".cache/nvidia"), str(HOME / ".nv")]
-    roots += [str(HOME / ".cache/nvidia-*")] + [f"{os.path.dirname(os.path.dirname(d))}/*/.cache/nvidia-*" for d in steam_libraries()]
-    roots += [str(p) for d in steam_libraries() for p in Path(d).parent.glob(".cache/nvidia-*")]
+    roots += [str(HOME / ".cache/nvidia-*")] + [f"{os.path.dirname(os.path.dirname(d))}/*/.cache/nvidia-*" for d in libraries()]
+    roots += [str(p) for d in libraries() for p in Path(d).parent.glob(".cache/nvidia-*")]
     tocs = sorted({t for r in roots for t in glob.glob(f"{r}/GLCache/*/*/*.toc")})
     holders = {}
     for fd in glob.glob("/proc/[0-9]*/fd/*"):
@@ -60,7 +56,7 @@ def main():
             state = "ok, near the v3 4 GiB limit"
         held = f"  open in {', '.join(holders[toc[:-3] + 'bin'])}" if toc[:-3] + "bin" in holders else ""
         print(f"v{version} {size / 1e9:6.2f} GB {count:7d} entries  {state}{held}\n    {toc[:-3]}bin")
-    for d in steam_libraries():
+    for d in libraries():
         for app in sorted(glob.glob(f"{d}/steamapps/shadercache/*")):
             total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(app) for f in fs)
             if total > 1e9:

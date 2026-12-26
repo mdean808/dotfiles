@@ -127,8 +127,8 @@ Every file opens with frontmatter:
 - Drop the keys that don't apply. Older files may use `jira:` or `linear:`;
   read them as `legacy:` and `issue:`.
 - `status:` holds the triage role, never a tracker label: `needs-triage`,
-  `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix`. When a skill
-  says to apply a triage label, set `status:`.
+  `needs-info`, `ready-for-agent`, `ready-for-human`, `done` or `wontfix`. When
+  a skill says to apply a triage label, set `status:`.
 - When the user asks to commit work from a ticket, tick its met acceptance
   criteria in the issue file and set `status: done` in the same step.
 

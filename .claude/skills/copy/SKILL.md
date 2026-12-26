@@ -24,8 +24,9 @@ three different things. This skill counters those habits in three ways:
 
 Fix all the copy in the area you were asked to work on, including text
 that was already there. Shipped text can still be wrong, and a model often
-wrote it. Leave text outside that area alone. If no area was named, work
-on all the copy in the project.
+wrote it. Leave text outside that area alone. When the task adds or changes
+a feature, the area is only the text it adds or names. When you were asked to
+review copy and no area was named, cover the project.
 
 Run the whole skill without stopping. Don't ask the user to confirm the
 scope, approve a draft or choose between options. Where a choice is open,

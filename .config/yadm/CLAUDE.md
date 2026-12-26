@@ -102,7 +102,7 @@ The run lists are in the table under Machines. The shared files are:
   on the current wallpaper with the `dank16term` palette the matugen
   templates read.
 - A distro file sources `bootstrap.common` (and `bootstrap.debian`), may
-  override a step such as `step_packages` or `manual_steps`, runs its own
+  override a step such as `step_packages`, runs its own
   steps, then ends with `common_steps`. `manual_steps` adds items with
   `todo`.
 - A bootstrap's `step_sparse` sets `yadm sparse-checkout` to drop tracked
@@ -125,8 +125,8 @@ the bootstrap.
   and `~/.config/dms/plugin_settings.json` when they exist, so DMS plugins
   and themes are tracked without a `yadm add`. It skips plugins that are
   git clones; `step_dms_plugins` in `bootstrap.common` clones those. It
-  aborts the commit if the
-  staged lines name a key, token, secret or password.
+  aborts the commit if any staged line gives a key, token, secret or password
+  a value.
 - `hooks/post_pull`: on Linux desktops, runs `keyd-sync.sh`,
   `keybindings.sh` and `workspaces.sh` if present; pulls `~/.config/nvim`;
   on desktops with `matugen-theme` (macOS), reruns it so pulled templates

@@ -11,35 +11,8 @@ step_packages() {
 }
 
 step_sparse() {
-  yadm sparse-checkout set --no-cone '/*' \
-    '!/.config/autostart/' \
-    '!/.config/dms/' \
-    '!/.config/dsearch/' \
-    '!/.config/environment.d/' \
-    '!/.config/fontconfig/' \
-    '!/.config/ghostty/' \
-    '!/.config/hypr/' \
-    '!/.config/hyprfm/' \
-    '!/.config/keyd/' \
-    '!/.config/MangoHud/' \
-    '!/.config/matugen/' \
-    '!/.config/mimeapps.list' \
-    '!/.config/smug/' \
-    '!/.config/spicetify/' \
-    '!/.config/vesktop/' \
-    '!/.config/vicinae/' \
-    '!/.config/xdg-terminals.list' \
-    '!/.config/yadm/bootstrap##*arch' \
-    '!/.config/yadm/hyprland-ppas.pref' \
-    '!/.config/yadm/keybindings.sh' \
-    '!/.config/yadm/keyd-sync.sh' \
-    '!/.config/yadm/workspaces.sh' \
-    '!/.local/bin/hypr-pkgs' \
-    '!/.local/bin/remote-dev' \
-    '!/.local/bin/spotify' \
-    '!/.local/bin/startup-workspaces' \
-    '!/.local/share/applications/' \
-    '!/.local/share/gnome-shell/extensions/split-new-window@mdean808/'
+  headless_sparse \
+    '!/.config/yadm/bootstrap##*arch'
 }
 
 step_locale() {

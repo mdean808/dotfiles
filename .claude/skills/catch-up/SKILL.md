@@ -10,17 +10,9 @@ clear it out if the work is no longer needed.
 
 ## 1. Work or personal repo
 
-Decide this before changing anything:
-
-- **Authors:** `git shortlog -sne --since='1 year ago' origin/HEAD`. The user
-  may appear under several emails. Ignore bots, scripts and test authors.
-- **Host:** `git remote get-url origin`. Work is usually GitLab, personal is
-  usually GitHub.
-- **Tracker:** the "Issue tracker" table in `CLAUDE.local.md`.
-
-**Personal** means only the user contributes and it isn't for work, private or
-public. Anything else, including unclear signals, is **work**. A repo whose own
-instructions say the tracker is read-only keeps it read-only either way.
+Decide this before changing anything, with `~/.claude/rules/scratch-workflow.md`.
+A repo whose own instructions say the tracker is read-only keeps it read-only
+either way.
 
 | | Work | Personal |
 | --- | --- | --- |

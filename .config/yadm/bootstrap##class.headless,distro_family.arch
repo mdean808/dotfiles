@@ -21,43 +21,9 @@ step_packages() {
 }
 
 step_sparse() {
-  cd "$HOME"
-  yadm sparse-checkout set --no-cone '/*' \
-    '!/.config/autostart/' \
-    '!/.config/dms/' \
-    '!/.config/dsearch/' \
-    '!/.config/environment.d/' \
-    '!/.config/fontconfig/' \
-    '!/.config/ghostty/' \
-    '!/.config/hypr/' \
-    '!/.config/hyprfm/' \
-    '!/.config/keyd/' \
-    '!/.config/MangoHud/' \
-    '!/.config/matugen/' \
-    '!/.config/mimeapps.list' \
-    '!/.config/smug/' \
-    '!/.config/spicetify/' \
-    '!/.config/vesktop/' \
-    '!/.config/heroic/' \
-    '!/.config/vicinae/' \
-    '!/.config/xdg-terminals.list' \
+  headless_sparse \
     '!/.config/yadm/bootstrap##*debian' \
-    '!/.config/yadm/bootstrap.debian' \
-    '!/.config/yadm/hyprland-ppas.pref' \
-    '!/.config/yadm/keybindings.sh' \
-    '!/.config/yadm/keyd-sync.sh' \
-    '!/.config/yadm/workspaces.sh' \
-    '!/.local/bin/hypr-pkgs' \
-    '!/.local/bin/remote-dev' \
-    '!/.local/bin/spotify' \
-    '!/.local/bin/startup-workspaces' \
-    '!/.local/share/applications/' \
-    '!/.local/share/gnome-shell/extensions/split-new-window@mdean808/'
-}
-
-manual_steps() {
-  if is_class personal || is_class work; then return 0; fi
-  todo 'Set the machine class for git identity: yadm config --add local.class personal && yadm alt'
+    '!/.config/yadm/bootstrap.debian'
 }
 
 run sparse 'drop Debian-only and desktop-only files from the yadm checkout'

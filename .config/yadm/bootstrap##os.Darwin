@@ -145,11 +145,6 @@ step_tailscale() {
   already 'Tailscale is installed'
 }
 
-manual_steps() {
-  if is_class personal || is_class work; then return 0; fi
-  todo 'Set the machine class for git identity: yadm config --add local.class personal && yadm alt'
-}
-
 run brew 'check that Homebrew is installed'
 run sparse 'drop Linux-only files from the yadm checkout' brew
 run conflicts 'list local files that differ from the repo' sparse

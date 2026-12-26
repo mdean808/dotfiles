@@ -14,22 +14,19 @@ tickets, decisions and plans go in GitHub Issues instead, as
 | Domain model, ADRs, agent docs, anything durable | `.local/` |
 | Per-feature working notes: specs, tickets, briefs, change notes | `.scratch/<feature>/` |
 
-A skill that wants `CONTEXT.md` writes `.local/CONTEXT.md`. One that wants
+A skill that wants `GLOSSARY.md` writes `.local/GLOSSARY.md`. One that wants
 `docs/adr/` writes `.local/docs/adr/`. One that asks where the repo keeps notes
 and finds no convention uses `.scratch/<feature>/`. Keep the skill's own internal
 layout underneath; only the root changes.
 
 ## Why these names
 
-A repo tracks `CLAUDE.md`, `docs/` and `CONTEXT.md` sooner or later. Once it
+A repo tracks `CLAUDE.md`, `docs/` and `GLOSSARY.md` sooner or later. Once it
 tracks a path, checkout writes that path unconditionally and a personal file
 sitting there is destroyed with no warning, no conflict and no reflog entry.
 gitignore does not enter into it: it governs untracked files only. The protection
 is the name, and `CLAUDE.local.md`, `.local/` and `.scratch/` are names no
 upstream branch takes.
-
-This already happened once: a rebase that checked out a branch carrying a
-committed `CLAUDE.md` silently replaced a personal one.
 
 ## Setting up a repo
 
@@ -53,12 +50,11 @@ sees as a file. Never add them to the repo's `.gitignore` or the global
 excludes file.
 
 `.git/info/exclude` is per-repo, is not committed, and no upstream change can
-alter it. A global excludes file makes one repo's choice apply to every other
-repo, which is how the collision above went unnoticed.
+alter it.
 
 ## Rules
 
-- Never create a bare `CLAUDE.md`, `CONTEXT.md` or `docs/` at a repo root for
+- Never create a bare `CLAUDE.md`, `GLOSSARY.md` or `docs/` at a repo root for
   personal use. Redirect to the table above and say so in one line.
 - Never move personal content into a tracked path to make it visible to a
   teammate. Copy it into the PR description, a ticket, or a file the team owns.
@@ -70,5 +66,5 @@ repo, which is how the collision above went unnoticed.
 - Before writing durable markdown, check whether a personal path already holds
   the file under its conventional name and use that one.
 - These paths are only for docs the repo does not track. If the repo tracks the
-  doc (for example a committed `CONTEXT.md` or `docs/adr/`), edit it where it
+  doc (for example a committed `GLOSSARY.md` or `docs/adr/`), edit it where it
   is.
