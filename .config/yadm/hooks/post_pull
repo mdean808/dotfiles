@@ -20,6 +20,7 @@ step_nvim() {
     skip '~/.config/nvim is not a git repo'
   fi
   _before=$(git -C "$nvim" rev-parse HEAD)
+  git -C "$nvim" checkout --quiet -- colors/dms.lua lua/lualine/themes/dms.lua 2>/dev/null || :
   git -C "$nvim" pull --quiet --rebase --autostash
   if [ "$(git -C "$nvim" rev-parse HEAD)" = "$_before" ]; then already 'up to date'; fi
   note "$(git -C "$nvim" rev-list --count "$_before..HEAD") new commits"
