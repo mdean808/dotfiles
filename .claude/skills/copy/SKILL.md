@@ -1,83 +1,95 @@
 ---
 name: copy
-description: Write, rewrite or review text people read to get something
-  done. Use for UI strings (labels, hints, buttons, errors, empty states,
-  confirmations, notifications, tooltips, settings), READMEs, docs,
-  instructions, form text, taglines and abstracts. Also use when asked to
-  fix, tighten or review copy.
+description: Write or edit the text in an app, website or document. Use for
+  buttons, labels, hints, errors, empty states, confirmations, notifications,
+  tooltips, settings, form text, instructions, READMEs, docs and taglines.
+  Also use to fix, shorten or review copy.
 ---
 
 # Copy
 
-Models know the rules of good copy and still write bad copy. They reuse
-the same templates, cram or clip their sentences, and use one "it" for
-three different things. This skill counters those habits in three ways:
+Write as little as possible, in words the reader already uses.
 
-- [patterns.md](patterns.md) gives the pattern for each kind of text.
-- Every draft is modelled on real text in `examples/`, which people wrote
-  before LLMs.
-- Every draft gets a second, separate read against
-  [review.md](review.md). That read finds the problems a writer can't see
-  while writing.
+Read [examples.md](examples.md) first. If an example and a rule disagree,
+follow the example.
 
-## Scope
+"The user" is the person prompting you. "The reader" is anyone who sees the
+text.
 
-Fix all the copy in the area you were asked to work on, including text
-that was already there. Shipped text can still be wrong, and a model often
-wrote it. Leave text outside that area alone. When the task adds or changes
-a feature, the area is only the text it adds or names. When you were asked to
-review copy and no area was named, cover the project.
+## 1. Know the reader
 
-Run the whole skill without stopping. Don't ask the user to confirm the
-scope, approve a draft or choose between options. Where a choice is open,
-take the option that best fits the examples and the product's existing
-words.
+Finish this sentence as the reader: "I'm here to ___."
 
-## Steps
+Check what is already on the screen. The reader has never seen the code.
 
-1. Say what each piece of text is, such as a button, an error, a README
-   intro, a tagline or a setting description. Then say who reads it and
-   what they're doing at that moment. Someone fixing a failed payment
-   reads differently from someone browsing a feature list.
-2. Get the facts. Read the code or the subject to learn what the thing
-   does, its limits and units, and what happens next. Note the words the
-   product already uses for each thing the text mentions. If you can't
-   check a claim, leave it out.
-3. Cut weak lines from the existing text. Before you rewrite it, read
-   each line against checks 3 and 4 in [review.md](review.md). Delete
-   every line that fails, then rewrite the lines that are left.
-4. Read real examples of each kind of text before you draft it. Read 5 to
-   10 strings, or 3 files for a README or docs:
-   - Search the strings with
-     `grep -i '<word>' examples/<element>.tsv | head -20`. Use a word from
-     what the string means, such as `delete`, `date` or `connect`. The
-     files are `error`, `hint`, `button`, `label`, `heading`,
-     `description`, `empty`, `confirmation`, `tooltip` and `body`.
-   - Read the matching section of `examples/do-dont.md`, which holds
-     Shopify Polaris's do and don't pairs
-     (`grep -n '^## <component>' examples/do-dont.md`).
-   - Read the matching guide in `examples/guides/`, such as
-     `govuk-error-message.md` or `govuk-confirmation-pages.md`.
-   - For a README or docs, read the opening and headings of three files
-     in `examples/docs/`.
+Then pick the kind of screen:
 
-   The TSV rows come from GOV.UK and Firefox. Firefox uses Title Case,
-   and some of its marketing strings are cute ("Oops!", "Poof"). Where
-   the two disagree, follow GOV.UK.
-5. Draft the text with its pattern from [patterns.md](patterns.md), and
-   match the length and plain words of the examples. Say each thing once
-   and in full, in the order the reader needs it.
-6. Review the draft with the separate read in [review.md](review.md),
-   then check it against [tells.md](tells.md). If you can start a
-   subagent, give it the draft, who reads it, `review.md` and `tells.md`.
-   Don't give it the code or your notes. A reader who doesn't know what
-   you meant is the one who finds the unclear "it". If you can't start
-   one, do both checks yourself as a separate pass, as `review.md`
-   describes.
+- **Dashboard:** people come back often and know what everything is. Use
+  names, numbers and single words. Leave out descriptions.
+- **Product:** people may be new. Say what they can do and what happens
+  next, in short sentences.
 
-## Output
+One app can have both. A SaaS home page is a product screen, and its settings
+page is a dashboard screen. Keep labels and buttons short on both.
 
-Apply every change, then report. For UI strings, show a table with the
-old and new text of each string, and write "Deleted" as the new text for
-each line you cut. For a README or docs, list what you cut and why, in
-one sentence for each cut.
+## 2. Keep the user's words
+
+Check the request and the git history for text the user typed or approved.
+Only fix typos in that text.
+
+## 3. Delete
+
+Keep titles, labels and buttons. Delete every other line unless the reader
+would get stuck or lose something forever without the line.
+
+Always delete:
+
+- descriptions that repeat a heading, field or button
+- instructions for everyday actions, such as swiping or choosing a file
+- facts the reader already knows, such as where their files are
+- how the software works, and why a limit exists
+- rules that an error message will explain
+- counts and details next to a name in a list, dropdown, notification or
+  tooltip
+
+## 4. Write
+
+- **Every line:** use the word other apps use, such as "Settings" or
+  "Generate".
+- **Labels, titles and buttons:** 1 to 3 words. Leave out words that are
+  already on the screen.
+- **Errors:** what went wrong, in 2 to 4 words. "Upload failed"
+- **Notifications:** what happened.
+- **Confirmations:** the question. Add a line if the reader will lose
+  something forever.
+- **Placeholders:** common examples. Leave out facts about the user.
+- **Instructions:** one short line per step. For a game, say how to score
+  and how to win.
+- **Privacy notes:** what is sent, when, and what is stored.
+- **READMEs, docs, taglines and abstracts:** read
+  [longer-text.md](longer-text.md).
+
+## 5. Answer the reader's questions
+
+Read the screen as the reader. Answer each question they would still have in
+one line. Leave out the reason. Common questions:
+
+- When will this finish?
+- Can I leave this page?
+- What will I lose?
+- How do I win?
+
+## 6. Edit
+
+Read every line again. Delete lines, shorten lines and use simpler words.
+Don't add anything.
+
+If a subagent reviews the text, give the subagent section 6 and the kind of
+screen.
+
+## 7. Show the changes
+
+Show a table of the old and new text. Write "Deleted" for deleted lines.
+
+When the user corrects your text, add the old and new text to
+[examples.md](examples.md). Leave out names, dates and sources.
